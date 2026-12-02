@@ -1,5 +1,5 @@
 <!--
-	Turkey A region page, written by Aidan.
+	Ephesus region page, written by Aidan.
 
 	Replace each [bracketed] placeholder with your own text. Use normal HTML inside each section:
 	<p> for paragraphs, <h3> for sub-headings, <ul>/<li> for lists, and MLA in-text citations like (Smith 42).
@@ -20,13 +20,14 @@
 	import RegionPage from '$lib/components/RegionPage.svelte';
 	import Figure from '$lib/components/Figure.svelte';
 </script>
-
+	
 <RegionPage
-	region="Turkey A"
+	region="Ephesus"
 	author="Aidan"
 	summary="Ephesus served as the administrative and trade hub for the Roman Empire during the 1st-3rd centuries AD."
 	buildingName="Library of Celsus"
->
+	artifactName="Statue of Artemis Ephesus"
+	>
 	{#snippet history()}
 		<p>
 			Under Roman rule, Ephesus became an administrative center for the Roman Province of Asia. It
@@ -51,15 +52,43 @@
 	{/snippet}
 
 	{#snippet sites()}
-		<p>The temple of Artemis</p>
 		<p>
-			[Finish this section: the key sites, plus language, religion, political system, main economic
-			base and technological achievements.]
+			The Temple of Artemis was one of the most significant religious sites in the easter Roman Empire during the time. 
+			Dedicated to Artemis of Ephesus whose worship combined Greek religious traditions with older Anatolian beliefs. 
+			During the 1st through 3rd century AD the temple reflected more than just a place of worship and 
+			instead was a reflection of the Roman Empires vast range of activity and identity. 
+			The construction of the temple predates the Romans however it continued to serve as a symbol of Ephesus bringing 
+			travellers from different parts of the ancient world. Its marble architecture 
+			represented the artistic achievements of the earlier Greek civilizations and continues to prove the architectural advancements made 
+			throughout history. The Temple of Artemis served as a cultural anchor for Ephesus, influencing its religion,
+			economy, social life, and identity within the Roman Empire during their occupation.
 		</p>
+		<p2>	
+			Explore the geography and important sites of Ephesus in this interactive map below. Click on 
+				different icons to learn about different parts of the ancient city.
+			<iframe
+				width="838" height="591" data-original-width="838" data-original-height="591" src="https://www.thinglink.com/view/scene/2184379995206452068" title="Image of Ephesus Geography" type="text/html" style="border: none;" webkitallowfullscreen mozallowfullscreen allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer">
+			</iframe>
+			<script 
+				async src="//cdn.thinglink.me/jse/responsive.js">
+			</script>
+		</p2>
+		 
 	{/snippet}
 
 	{#snippet artifacts()}
-		<p>[IV. Artifact types: ceramics, metals, statues, coins, animal bones and so on.]</p>
+		<p>
+			Archaeological excavations in Ephesus have found many artifacts such as ceramics, metal tools, coins, glassware,
+			and animal bones. Pottery such as pots, bowls, plates, cups, and oil lamps have been found both made within Ephesus and 
+			imported from trades. These antiques reflect the city's trade connections as this was a large part of the economy during 
+			this time. The metal tools found include a variety of iron and bronze nails, tools, and household and construction objects. 
+			These artifacts demonstrate craftmanship found throughout the Roman Empire during this time and the technological advancements
+			made throughout 1st-3rd AD. Roman coins found show evidence of trade and monetary circulation during this time proving that the 
+			economy thrived in this area. Animal bones help researchers identify different dietary, livestock, and agricultural practices in 
+			the area. Glassware such as religious figurines, oil lamps, and glass vessels show everyday household and religious activities 
+			along with different cultural traditions found during this time. These different artifacts found by archaeological excavations
+			demonstrate the economic activities, technological development, cultural traditions, and connections to the greater Roman Empire. 
+		</p>
 	{/snippet}
 
 	{#snippet building()}
@@ -73,10 +102,26 @@
 	{/snippet}
 
 	{#snippet artifact()}
-		<p>[VI. Famous artifact: a detailed study of one artifact.]</p>
+		<p>
+			A relevant artifact during this time is the statue of Artemis Ephesia representing the Goddess
+			Artemis. Made in approximately 98-117 AD and made of marble, this statue stands at 9.6 feet tall
+			and is associated with the city's religious and civic identity (Artemis of Ephesus). This representation wears an elaborate
+			headpiece with her arms extended outward, different than the normal representation of Artemis where she is a
+			Greek hunting Goddess associated with a bow. On her clothes are decorative images of animals and symbolic figures
+			showing the Goddesses association with nature, animals, and protection of the city. The detailed craftmanship of 
+			the statue show the artistic techniques during the time and the technological advancements made to create the statue
+			and its elaborate creation. Currently, the statue resides in the Ephesus Archaeological Museum in Selçuk, Turkey.
+		</p>
 	{/snippet}
 
 	{#snippet sources()}
-		<p>[Works cited, MLA format, one source per paragraph.]</p>
+		<p>
+			<br>“Access Britannica Education Sites.” Access Sites | Britannica Education, library.eb.com/levels/referencecenter/article/Ephesus/32766. Accessed 1 Dec. 2026. <br>
+			<br>“Artemis of Ephesus (so-Called Great Artemis). Selçuk, Ephesus Museum (Selçuk, Efes Müzesi).” Selçuk, Ephesus Museum., ancientrome.ru/art/artworken/img.htm?id=9171&utm_source. Accessed 1 Dec. 2026. <br>		
+			<br>Cartwright, Mark. “Library of Celsus - World History Encyclopedia.” Library of Celsus, 22 July 2019, www.worldhistory.org/Library_of_Celsus/.<br>
+			<br>Cartwright, Mark. “Temple of Artemis at Ephesus - World History Encyclopedia.” Temple of Artemis at Ephesus, 26 July 2018, www.worldhistory.org/Temple_of_Artemis_at_Ephesus/.<br>				
+			<br>Centre, UNESCO World Heritage. “Ephesus.” UNESCO World Heritage Centre, whc.unesco.org/en/list/1018/?utm_source. Accessed 1 Dec. 2026.<br>	
+			<br>Centre, UNESCO World Heritage. “Ephesus.” UNESCO World Heritage Centre, whc.unesco.org/en/list/1018/?utm_source. Accessed 1 Dec. 2026.<br>
+		</p>
 	{/snippet}
 </RegionPage>
