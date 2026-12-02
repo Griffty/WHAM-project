@@ -1,5 +1,7 @@
-import { asset } from '$app/paths';
-import { regions, voyage, mapLabels, project } from './journey';
+import { basemapBounds } from './basemap';
+import { createAtlasScene } from './atlas-scene';
+import { createBasemapCache } from './basemap-cache';
+import { regions, project, type JourneyRegion } from './journey';
 
 export interface AtlasController {
 	focus(id: string): Promise<void>;
@@ -8,295 +10,510 @@ export interface AtlasController {
 	zoom(direction: number): void;
 	dispose(): void;
 }
+
 interface AtlasOptions {
 	map: SVGSVGElement;
 	layer: HTMLDivElement;
+	basemapSource: HTMLImageElement;
 	pins: HTMLElement[];
 	intro: HTMLElement;
 	onHover(id: string | null): void;
 	onSelect(id: string): void;
 }
-type View = { x: number; y: number; scale: number };
-const ns = 'http://www.w3.org/2000/svg';
-const basemap = asset('/images/map/eastern-seas-engraved.svg');
 
-/** A fixed, north-up SVG atlas. Only translation and uniform scaling are applied. */
-export function createAtlas({ map, layer, pins, intro, onHover, onSelect }: AtlasOptions): AtlasController {
+type Point = { x: number; y: number };
+type View = Point & { scale: number };
+type Bounds = Point & { width: number; height: number };
+type Gesture = Point & { view: View; distance: number };
+interface Motion {
+	from: View;
+	to: View;
+	animations: Animation[];
+	finish(): void;
+}
+
+const EDGE_PADDING = 8;
+const PIN_GAP = 14;
+const PIN_OFFSET = 10;
+const FOCUS_DURATION = 1800;
+const RESET_DURATION = 1400;
+const CONTROL_ZOOM_DURATION = 350;
+const ZOOM_EASING = 'cubic-bezier(0.65, 0, 0.35, 1)';
+
+function overlaps(a: Bounds, b: Bounds, padding = EDGE_PADDING) {
+	return (
+		a.x < b.x + b.width + padding &&
+		a.x + a.width > b.x - padding &&
+		a.y < b.y + b.height + padding &&
+		a.y + a.height > b.y - padding
+	);
+}
+
+function screenPoint([x, y]: readonly [number, number], at: View): Point {
+	return { x: at.x + x * at.scale, y: at.y + y * at.scale };
+}
+
+/** Own the camera and gestures for a fixed, north-up atlas. Dispose on unmount. */
+export async function createAtlas({
+	map,
+	layer,
+	basemapSource,
+	pins,
+	intro,
+	onHover,
+	onSelect
+}: AtlasOptions): Promise<AtlasController> {
 	const viewport = layer.parentElement!;
-	function svg<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<string, string | number>, parent: SVGElement) {
-		const node = document.createElementNS(ns, tag);
-		for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
-		parent.append(node);
-		return node;
-	}
-	const world = svg('g', { class: 'atlas-world' }, map);
-	svg('image', { href: basemap, x: -9.3258, y: -10, width: 18.6515, height: 19, preserveAspectRatio: 'none' }, world);
-	const labels: { group: SVGGElement; caption: SVGGElement; bounds: DOMRect }[] = [];
-	for (const item of mapLabels) {
-		const [x, y] = project(item.position);
-		const water = (item.surface ?? (item.sea ? 'water' : 'land')) === 'water';
-		const size = item.fontSize ?? (item.sea ? 0.37 : 0.3);
-		const group = svg('g', { 'data-map-label': item.text, 'pointer-events': 'none' }, world);
-		if (item.feature) {
-			const [fx, fy] = project(item.feature);
-			svg('line', { x1: fx, y1: fy, x2: x, y2: y - size * 0.95, stroke: '#d4c59d', 'stroke-width': 0.018, opacity: 0.65 }, group);
-		}
-		const caption = svg('g', {}, group);
-		const text = svg('text', { x, y, 'text-anchor': 'middle', 'font-family': 'Georgia, serif', 'font-size': size, 'letter-spacing': 0.055, 'font-style': item.sea ? 'italic' : 'normal', fill: water ? '#eee3c5' : '#6b5739', stroke: water ? '#486d69' : '#e4d2a4', 'stroke-width': 0.055, 'stroke-linejoin': 'round', 'paint-order': 'stroke fill', opacity: 0.94 }, caption);
-		if (item.rotation) text.setAttribute('transform', `rotate(${item.rotation * 180 / Math.PI},${x},${y})`);
-		if (item.lines) {
-			item.lines.forEach((line, i) => {
-				svg('tspan', { x, y: y + (i - (item.lines!.length - 1) / 2) * size * 1.35 }, text).textContent = line;
-			});
-		} else text.textContent = item.text;
-		labels.push({ group, caption, bounds: new DOMRect() });
-	}
-	const path = voyage.map((coordinate, i) => `${i ? 'L' : 'M'}${project(coordinate).join(',')}`).join(' ');
-	svg('path', { d: path, fill: 'none', stroke: '#344b49', 'stroke-width': 4, opacity: 0.5, 'vector-effect': 'non-scaling-stroke' }, world);
-	svg('path', { d: path, class: 'voyage-line', fill: 'none', stroke: '#f8d59a', 'stroke-width': 1.6, 'stroke-dasharray': '4 6', 'vector-effect': 'non-scaling-stroke' }, world);
-	const highlights = new Map<string, SVGEllipseElement>();
-	for (const region of regions) {
-		const [cx, cy] = project(region.area.center);
-		const area = svg('ellipse', { cx, cy, rx: region.area.radius[0] * Math.cos(39 * Math.PI / 180), ry: region.area.radius[1], class: 'atlas-region', 'data-region': region.id, fill: '#edbd75', 'fill-opacity': 0.04, stroke: '#e3ba7e', 'stroke-opacity': 0.2, 'stroke-width': 1, 'vector-effect': 'non-scaling-stroke' }, world);
-		highlights.set(region.id, area);
-		const [x, y] = project(region.position);
-		svg('circle', { cx: x, cy: y, r: 0.2, fill: '#edd4a1', stroke: '#8b623b', 'stroke-width': 0.04, 'pointer-events': 'none' }, world);
-		svg('circle', { cx: x, cy: y, r: 0.075, fill: '#a35332', 'pointer-events': 'none' }, world);
-	}
+	const { world, artwork, labels, highlights } = createAtlasScene(map);
 	const media = matchMedia('(prefers-reduced-motion: reduce)');
-	let width = 1, height = 1, disposed = false, active: string | null = null;
+	let width = 1;
+	let height = 1;
+	let disposed = false;
+	let active: string | null = null;
 	let view: View = { x: 0, y: 0, scale: 1 };
 	let overview: View = { ...view };
-	let motion: { from: View; to: View; animations: Animation[]; finish(): void } | null = null;
-	const pointers = new Map<number, { x: number; y: number }>();
-	let gesture: { view: View; x: number; y: number; distance: number } | null = null;
+	let motion: Motion | null = null;
+	let layoutDirty = false;
+	const pointers = new Map<number, Point>();
+	let gesture: Gesture | null = null;
 	let dragged = false;
 	const positions = regions.map(region => project(region.position));
+	const xs = positions.map(([x]) => x);
+	const ys = positions.map(([, y]) => y);
+	const regionBounds = {
+		minX: Math.min(...xs),
+		maxX: Math.max(...xs),
+		minY: Math.min(...ys),
+		maxY: Math.max(...ys)
+	};
 	let pinSizes = regions.map(() => ({ width: 180, height: 80 }));
-	let fixedOverlays: { x: number; y: number; w: number; h: number }[] = [];
+	let fixedOverlays: Bounds[] = [];
+
+	// Labels use cached sizes; animation frames never measure the DOM.
 	function labelSide(index: number, at: View) {
 		const side = regions[index].labelSide;
 		if (!side) return;
-		const px = at.x + positions[index][0] * at.scale;
-		const { width: w, height: h } = pinSizes[index];
-		const x = side === 'left' ? px - 14 - w : px + 14;
-		const y = at.y + positions[index][1] * at.scale - h / 2;
-		if (x < 8 || x + w > width - 8) return;
-		if (fixedOverlays.some(box => x < box.x + box.w + 8 && x + w > box.x - 8 && y < box.y + box.h + 8 && y + h > box.y - 8)) return;
+
+		const point = screenPoint(positions[index], at);
+		const size = pinSizes[index];
+		const box: Bounds = {
+			x: side === 'left' ? point.x - PIN_GAP - size.width : point.x + PIN_GAP,
+			y: point.y - size.height / 2,
+			...size
+		};
+		if (box.x < EDGE_PADDING || box.x + box.width > width - EDGE_PADDING) return;
+		if (fixedOverlays.some(overlay => overlaps(box, overlay))) return;
 		return side;
 	}
+
 	function pinTransform(index: number, at: View) {
-		const [x, y] = positions[index];
-		const px = at.x + x * at.scale, py = at.y + y * at.scale;
+		const { x, y } = screenPoint(positions[index], at);
 		const side = labelSide(index, at);
-		if (side === 'left') return `translate(${px - 14}px,${py}px) translate(-100%,-50%)`;
-		if (side === 'right') return `translate(${px + 14}px,${py}px) translate(0,-50%)`;
-		return `translate(${px}px,${py - 10}px) translate(-50%,-100%)`;
+		if (side === 'left') return `translate(${x - PIN_GAP}px,${y}px) translate(-100%,-50%)`;
+		if (side === 'right') return `translate(${x + PIN_GAP}px,${y}px) translate(0,-50%)`;
+		return `translate(${x}px,${y - PIN_OFFSET}px) translate(-50%,-100%)`;
 	}
+
+	function pinBounds(index: number, at: View): Bounds {
+		const { x, y } = screenPoint(positions[index], at);
+		const size = pinSizes[index];
+		const side = labelSide(index, at);
+		let left = x - size.width / 2;
+		if (side === 'left') left = x - PIN_GAP - size.width;
+		if (side === 'right') left = x + PIN_GAP;
+		return {
+			x: left,
+			y: side ? y - size.height / 2 : y - PIN_OFFSET - size.height,
+			...size
+		};
+	}
+
 	function updateLabelVisibility() {
-		// Cached text and card sizes keep collision checks free of layout reads.
-		// Run only on input/settled views, never on animation frames.
-		const cards = positions.map(([x, y], i) => {
-			const px = view.x + x * view.scale, py = view.y + y * view.scale;
-			const { width: w, height: h } = pinSizes[i];
-			const side = labelSide(i, view);
-			return { x: side === 'left' ? px - 14 - w : side === 'right' ? px + 14 : px - w / 2, y: side ? py - h / 2 : py - 10 - h, w, h };
-		});
+		const cards = positions.map((_, index) => pinBounds(index, view));
 		const obstacles = [...cards, ...fixedOverlays];
-		for (const { group, bounds: b } of labels) {
-			const x = view.x + b.x * view.scale, y = view.y + b.y * view.scale;
-			const w = b.width * view.scale, h = b.height * view.scale;
-			const obscured = !active && (x < 8 || x + w > width - 8 || y < 12 || y + h > height - 8 || obstacles.some(card => x < card.x + card.w + 8 && x + w > card.x - 8 && y < card.y + card.h + 8 && y + h > card.y - 8));
+
+		for (const { group, bounds } of labels) {
+			const box: Bounds = {
+				x: view.x + bounds.x * view.scale,
+				y: view.y + bounds.y * view.scale,
+				width: bounds.width * view.scale,
+				height: bounds.height * view.scale
+			};
+			const outsideViewport =
+				box.x < EDGE_PADDING ||
+				box.x + box.width > width - EDGE_PADDING ||
+				box.y < 12 ||
+				box.y + box.height > height - EDGE_PADDING;
+			const obscured =
+				!active && (outsideViewport || obstacles.some(obstacle => overlaps(box, obstacle)));
 			group.style.visibility = obscured ? 'hidden' : 'visible';
 		}
 	}
+
 	function render(measureLabels = false) {
 		world.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.scale})`);
 		// Measure at the rendered map scale: sub-pixel font metrics before the
 		// overview is fitted are too coarse to use for caption clearance.
-		if (measureLabels) labels.forEach(label => { label.bounds = label.caption.getBBox(); });
-		regions.forEach((region, i) => {
-			const [x, y] = positions[i];
-			const px = view.x + x * view.scale, py = view.y + y * view.scale;
-			pins[i].style.transform = pinTransform(i, view);
-			pins[i].dataset.labelSide = labelSide(i, view) ?? 'above';
-			pins[i].style.visibility = px >= -40 && px <= width + 40 && py >= 0 && py <= height + 100 ? 'visible' : 'hidden';
+		if (measureLabels) {
+			labels.forEach(label => {
+				label.bounds = label.caption.getBBox();
+			});
+		}
+		pins.forEach((pin, index) => {
+			const { x, y } = screenPoint(positions[index], view);
+			pin.style.transform = pinTransform(index, view);
+			pin.dataset.labelSide = labelSide(index, view) ?? 'above';
+			pin.style.visibility =
+				x >= -40 && x <= width + 40 && y >= 0 && y <= height + 100 ? 'visible' : 'hidden';
 		});
 		updateLabelVisibility();
 	}
-	function stop() {
+
+	// Commit the SVG only when motion ends; the browser handles animation frames.
+	function stopMotion() {
 		if (!motion) return;
 		const current = motion;
 		// Read the browser's actual animated position once when interrupted.
 		// There are no per-frame JS reads or SVG/label writes during a zoom.
 		if (!disposed) {
 			const transform = getComputedStyle(layer).transform;
-			const matrix = transform === 'none' ? new DOMMatrixReadOnly() : new DOMMatrixReadOnly(transform);
-			view = { scale: current.from.scale * matrix.a, x: current.from.x * matrix.a + matrix.e, y: current.from.y * matrix.a + matrix.f };
+			const matrix =
+				transform === 'none' ? new DOMMatrixReadOnly() : new DOMMatrixReadOnly(transform);
+			view = {
+				scale: current.from.scale * matrix.a,
+				x: current.from.x * matrix.a + matrix.e,
+				y: current.from.y * matrix.a + matrix.f
+			};
 		}
 		motion = null;
-		settle(current);
+		settleMotion(current);
 	}
-	function settle(current: NonNullable<typeof motion>) {
-		if (!disposed) render();
+
+	function settleMotion(current: Motion) {
+		if (!disposed) {
+			if (layoutDirty) {
+				layoutDirty = false;
+				measureLayout(viewport.getBoundingClientRect());
+			}
+			render();
+		}
 		current.animations.forEach(animation => animation.cancel());
 		layer.classList.remove('animating');
 		layer.style.willChange = '';
 		current.finish();
 	}
-	function complete() {
+
+	function completeMotion() {
 		if (!motion) return;
 		const current = motion;
 		view = { ...current.to };
 		motion = null;
-		settle(current);
+		settleMotion(current);
 	}
-	function animate(to: View, duration = 1400) {
-		stop();
+
+	function animateTo(to: View, duration = RESET_DURATION) {
+		stopMotion();
 		if (disposed) return Promise.resolve();
-		if (media.matches) { view = to; render(); return Promise.resolve(); }
+		if (media.matches) {
+			view = to;
+			render();
+			return Promise.resolve();
+		}
 		return new Promise<void>(resolve => {
-			const from = { ...view }, ratio = to.scale / from.scale;
-			const options: KeyframeAnimationOptions = { duration, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' };
+			const from = { ...view };
+			const ratio = to.scale / from.scale;
+			const options: KeyframeAnimationOptions = { duration, easing: ZOOM_EASING, fill: 'forwards' };
 			layer.classList.add('animating');
 			layer.style.willChange = 'transform';
 			// Animate an HTML layer so the frozen SVG can be composited as one surface.
 			// overflow:visible keeps geography available when zooming back out.
-			const animation = layer.animate([
-				{ transform: 'translate3d(0,0,0) scale(1)' },
-				{ transform: `translate3d(${to.x - from.x * ratio}px,${to.y - from.y * ratio}px,0) scale(${ratio})` }
-			], options);
-			const animations = [animation, ...pins.map((pin, i) => {
-				pin.style.visibility = 'visible';
-				return pin.animate([{ transform: pinTransform(i, from) }, { transform: pinTransform(i, to) }], options);
-			})];
+			const animation = layer.animate(
+				[
+					{ transform: 'translate3d(0,0,0) scale(1)' },
+					{
+						transform: `translate3d(${to.x - from.x * ratio}px,${to.y - from.y * ratio}px,0) scale(${ratio})`
+					}
+				],
+				options
+			);
+			const animations = [
+				animation,
+				...pins.map((pin, i) => {
+					pin.style.visibility = 'visible';
+					return pin.animate(
+						[{ transform: pinTransform(i, from) }, { transform: pinTransform(i, to) }],
+						options
+					);
+				})
+			];
 			const current = { from, to, animations, finish: resolve };
 			motion = current;
-			animation.onfinish = () => { if (motion === current) complete(); };
+			animation.onfinish = () => {
+				if (motion === current) completeMotion();
+			};
 		});
 	}
-	function resize() {
-		complete();
-		const rect = viewport.getBoundingClientRect();
-		width = Math.max(1, rect.width); height = Math.max(1, rect.height);
-		fixedOverlays = [...viewport.querySelectorAll<HTMLElement>('[data-map-overlay]')].map(element => {
-			const box = element.getBoundingClientRect();
-			return { x: box.x - rect.x, y: box.y - rect.y, w: box.width, h: box.height };
-		}).filter(box => box.w > 0 && box.h > 0);
-		map.setAttribute('viewBox', `0 0 ${width} ${height}`);
+
+	// Batch layout reads for fitting and collision checks.
+	function measureLayout(rect: DOMRect) {
+		fixedOverlays = [...viewport.querySelectorAll<HTMLElement>('[data-map-overlay]')]
+			.map(element => {
+				const box = element.getBoundingClientRect();
+				return { x: box.x - rect.x, y: box.y - rect.y, width: box.width, height: box.height };
+			})
+			.filter(box => box.width > 0 && box.height > 0);
 		const mobile = width <= 700;
-		pinSizes = pins.map(pin => ({ width: pin.offsetWidth || (mobile ? 130 : 180), height: pin.offsetHeight || 80 }));
-		const points = regions.map(r => project(r.position));
-		const xs = points.map(p => p[0]), ys = points.map(p => p[1]);
+		const measuredPins = pins.map(pin => ({ width: pin.offsetWidth, height: pin.offsetHeight }));
+		pinSizes = measuredPins.map(size => ({
+			width: size.width || (mobile ? 130 : 180),
+			height: size.height || 80
+		}));
+		const { minX, maxX, minY, maxY } = regionBounds;
 		const top = mobile ? intro.getBoundingClientRect().bottom - rect.top + 10 : 35;
-		const left = mobile ? 12 : width * 0.38, right = width - (mobile ? 12 : 70);
+		const left = mobile ? 12 : width * 0.38;
+		const right = width - (mobile ? 12 : 70);
 		const bottom = height - (mobile ? 85 : 65);
-		const pinWidth = Math.max(...pins.map(p => p.offsetWidth), mobile ? 130 : 180);
-		const pinHeight = Math.max(...pins.map(p => p.offsetHeight), mobile && innerHeight <= 700 ? 40 : 80);
-		const scale = Math.max(6, Math.min((right - left - pinWidth) / (Math.max(...xs) - Math.min(...xs)), (bottom - top - pinHeight) / (Math.max(...ys) - Math.min(...ys))));
-		overview = { scale, x: (left + right) / 2 - (Math.min(...xs) + Math.max(...xs)) / 2 * scale, y: (top + pinHeight + bottom) / 2 - (Math.min(...ys) + Math.max(...ys)) / 2 * scale };
+		const pinWidth = Math.max(...measuredPins.map(size => size.width), mobile ? 130 : 180);
+		const pinHeight = Math.max(
+			...measuredPins.map(size => size.height),
+			mobile && innerHeight <= 700 ? 40 : 80
+		);
+		const horizontalScale = (right - left - pinWidth) / (maxX - minX);
+		const verticalScale = (bottom - top - pinHeight) / (maxY - minY);
+		const scale = Math.max(6, Math.min(horizontalScale, verticalScale));
+		overview = {
+			scale,
+			x: (left + right) / 2 - ((minX + maxX) / 2) * scale,
+			y: (top + pinHeight + bottom) / 2 - ((minY + maxY) / 2) * scale
+		};
+	}
+
+	function focusedView(region: JourneyRegion): View {
+		const [x, y] = project(region.area.center);
+		const scale = overview.scale * region.cameraZoom;
+		return { scale, x: width / 2 - x * scale, y: height / 2 - y * scale };
+	}
+
+	function resize() {
+		if (disposed) return;
+		const rect = viewport.getBoundingClientRect();
+		const nextWidth = Math.max(1, rect.width);
+		const nextHeight = Math.max(1, rect.height);
+		// Font swaps and hover copy can resize only the intro. They must not
+		// complete an in-flight zoom or open its popup ahead of schedule.
+		if (motion && nextWidth === width && nextHeight === height) {
+			layoutDirty = true;
+			return;
+		}
+		completeMotion();
+		width = nextWidth;
+		height = nextHeight;
+		measureLayout(rect);
+		map.setAttribute('viewBox', `0 0 ${width} ${height}`);
 		const selected = regions.find(region => region.id === active);
 		if (selected) {
-			const [x, y] = project(selected.area.center), scale = overview.scale * selected.cameraZoom;
-			view = { scale, x: width / 2 - x * scale, y: height / 2 - y * scale };
-		} else view = { ...overview };
+			view = focusedView(selected);
+		} else {
+			view = { ...overview };
+		}
 		render(true);
 	}
-	const observer = new ResizeObserver(resize);
-	observer.observe(map);
-	observer.observe(intro);
-	resize();
+
 	function highlight(id: string | null) {
 		for (const [key, area] of highlights) {
 			area.setAttribute('fill-opacity', key === (active ?? id) ? '0.24' : '0.04');
 			area.setAttribute('stroke-opacity', key === (active ?? id) ? '0.8' : '0.2');
 		}
 	}
-	function point(event: PointerEvent | WheelEvent) { const r = viewport.getBoundingClientRect(); return { x: event.clientX - r.left, y: event.clientY - r.top }; }
-	function sample() {
-		const p = [...pointers.values()];
-		return { x: p.reduce((s, v) => s + v.x, 0) / p.length, y: p.reduce((s, v) => s + v.y, 0) / p.length, distance: p.length > 1 ? Math.hypot(p[1].x - p[0].x, p[1].y - p[0].y) : 0 };
+
+	// Pointer coordinates are relative to the viewport, not the transformed map.
+	function eventPoint(event: PointerEvent | WheelEvent): Point {
+		const rect = viewport.getBoundingClientRect();
+		return { x: event.clientX - rect.left, y: event.clientY - rect.top };
 	}
-	function down(event: PointerEvent) {
+
+	function samplePointers() {
+		const points = [...pointers.values()];
+		return {
+			x: points.reduce((sum, point) => sum + point.x, 0) / points.length,
+			y: points.reduce((sum, point) => sum + point.y, 0) / points.length,
+			distance:
+				points.length > 1 ? Math.hypot(points[1].x - points[0].x, points[1].y - points[0].y) : 0
+		};
+	}
+
+	function handlePointerDown(event: PointerEvent) {
 		if (active || event.button !== 0) return;
-		stop();
-		pointers.set(event.pointerId, point(event));
-		gesture = { ...sample(), view: { ...view } };
+		stopMotion();
+		pointers.set(event.pointerId, eventPoint(event));
+		gesture = { ...samplePointers(), view: { ...view } };
 		if (pointers.size === 1) dragged = false;
 		map.setPointerCapture(event.pointerId);
 		map.classList.add('dragging');
 	}
-	function clampScale(scale: number) { return Math.max(overview.scale * 0.75, Math.min(overview.scale * 5, scale)); }
-	function constrain() {
-		view.x = Math.max(-9.3258 * view.scale + width * 0.15, Math.min(width * 0.85 + 9.3258 * view.scale, view.x));
-		view.y = Math.max(-9 * view.scale + height * 0.15, Math.min(height * 0.85 + 10 * view.scale, view.y));
+
+	function clampScale(scale: number) {
+		return Math.max(overview.scale * 0.75, Math.min(overview.scale * 5, scale));
 	}
-	function move(event: PointerEvent) {
+
+	function constrain() {
+		view.x = Math.max(
+			basemapBounds.x * view.scale + width * 0.15,
+			Math.min(width * 0.85 - basemapBounds.x * view.scale, view.x)
+		);
+		view.y = Math.max(
+			-(basemapBounds.y + basemapBounds.height) * view.scale + height * 0.15,
+			Math.min(height * 0.85 - basemapBounds.y * view.scale, view.y)
+		);
+	}
+
+	function handlePointerMove(event: PointerEvent) {
 		if (pointers.has(event.pointerId) && gesture) {
-			pointers.set(event.pointerId, point(event));
-			const next = sample();
-			if (Math.hypot(next.x - gesture.x, next.y - gesture.y) > 5 || pointers.size > 1) dragged = true;
-			const scale = clampScale(gesture.view.scale * (gesture.distance && next.distance ? next.distance / gesture.distance : 1));
-			view = { scale, x: next.x - (gesture.x - gesture.view.x) * scale / gesture.view.scale, y: next.y - (gesture.y - gesture.view.y) * scale / gesture.view.scale };
-			constrain(); render();
+			pointers.set(event.pointerId, eventPoint(event));
+			const next = samplePointers();
+			if (Math.hypot(next.x - gesture.x, next.y - gesture.y) > 5 || pointers.size > 1) {
+				dragged = true;
+			}
+			const pinchRatio = gesture.distance && next.distance ? next.distance / gesture.distance : 1;
+			const scale = clampScale(gesture.view.scale * pinchRatio);
+			view = {
+				scale,
+				x: next.x - ((gesture.x - gesture.view.x) * scale) / gesture.view.scale,
+				y: next.y - ((gesture.y - gesture.view.y) * scale) / gesture.view.scale
+			};
+			constrain();
+			render();
 		} else if (!active) {
-			const id = (event.target as Element).closest('[data-region]')?.getAttribute('data-region') ?? null;
-			highlight(id); onHover(id);
+			const id =
+				(event.target as Element).closest('[data-region]')?.getAttribute('data-region') ?? null;
+			highlight(id);
+			onHover(id);
 		}
 	}
-	function up(event: PointerEvent) {
+
+	function handlePointerUp(event: PointerEvent) {
 		const tracked = pointers.delete(event.pointerId);
-		gesture = pointers.size ? { ...sample(), view: { ...view } } : null;
+		gesture = pointers.size ? { ...samplePointers(), view: { ...view } } : null;
 		if (!pointers.size) map.classList.remove('dragging');
-		if (tracked && event.type === 'pointerup' && event.button === 0 && !pointers.size && !dragged && !active) {
-			const id = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-region]')?.getAttribute('data-region');
+		if (
+			tracked &&
+			event.type === 'pointerup' &&
+			event.button === 0 &&
+			!pointers.size &&
+			!dragged &&
+			!active
+		) {
+			const id = document
+				.elementFromPoint(event.clientX, event.clientY)
+				?.closest('[data-region]')
+				?.getAttribute('data-region');
 			if (id) onSelect(id);
 		}
 	}
+
 	function zoomAt(factor: number, x: number, y: number, smooth = false) {
-		stop();
+		stopMotion();
 		const before = { ...view };
-		const scale = clampScale(view.scale * factor), ratio = scale / view.scale;
+		const scale = clampScale(view.scale * factor);
+		const ratio = scale / view.scale;
 		view = { scale, x: x - (x - view.x) * ratio, y: y - (y - view.y) * ratio };
 		constrain();
-		if (smooth) { const target = { ...view }; view = before; void animate(target, 350); }
-		else render();
+		if (smooth) {
+			const target = { ...view };
+			view = before;
+			void animateTo(target, CONTROL_ZOOM_DURATION);
+		} else {
+			render();
+		}
 	}
-	function wheel(event: WheelEvent) {
+
+	function handleWheel(event: WheelEvent) {
 		if (active) return;
 		event.preventDefault();
-		const p = point(event), delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1);
-		zoomAt(Math.exp(-Math.max(-100, Math.min(100, delta)) * 0.003), p.x, p.y);
+		const { x, y } = eventPoint(event);
+		const deltaUnit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
+		const delta = event.deltaY * deltaUnit;
+		zoomAt(Math.exp(-Math.max(-100, Math.min(100, delta)) * 0.003), x, y);
 	}
-	function leave() { if (!pointers.size) { highlight(null); onHover(null); } }
-	function motionChange() { if (media.matches) complete(); }
-	map.addEventListener('pointerdown', down);
-	map.addEventListener('pointermove', move);
-	map.addEventListener('pointerup', up);
-	map.addEventListener('pointercancel', up);
-	map.addEventListener('lostpointercapture', up);
-	map.addEventListener('pointerleave', leave);
-	map.addEventListener('wheel', wheel, { passive: false });
-	media.addEventListener('change', motionChange);
+
+	function handlePointerLeave() {
+		if (!pointers.size) {
+			highlight(null);
+			onHover(null);
+		}
+	}
+
+	function handleMotionChange() {
+		if (media.matches) completeMotion();
+	}
+
+	// Fit and cache the scene before exposing the controller to the page.
+	const observer = new ResizeObserver(resize);
+	observer.observe(map);
+	observer.observe(intro);
+	resize();
+	// Decode the image at the largest region-focus scale before enabling input.
+	// In Firefox, changing the scale of an SVG-as-image can otherwise rasterize
+	// its paths and repeating patterns for the first time at the zoom's end.
+	const pixelScale =
+		overview.scale *
+		Math.max(...regions.map(region => region.cameraZoom)) *
+		Math.min(devicePixelRatio || 1, 2);
+	const cachedArtwork = await createBasemapCache(
+		basemapSource,
+		basemapBounds.width * pixelScale,
+		basemapBounds.height * pixelScale
+	);
+	if (cachedArtwork) artwork.setAttribute('href', cachedArtwork.url);
+
+	map.addEventListener('pointerdown', handlePointerDown);
+	map.addEventListener('pointermove', handlePointerMove);
+	map.addEventListener('pointerup', handlePointerUp);
+	map.addEventListener('pointercancel', handlePointerUp);
+	map.addEventListener('lostpointercapture', handlePointerUp);
+	map.addEventListener('pointerleave', handlePointerLeave);
+	map.addEventListener('wheel', handleWheel, { passive: false });
+	media.addEventListener('change', handleMotionChange);
+
 	return {
 		focus(id) {
 			const region = regions.find(r => r.id === id);
 			if (!region || disposed) return Promise.resolve();
-			active = id; highlight(id);
+			active = id;
+			highlight(id);
 			updateLabelVisibility();
-			const [x, y] = project(region.area.center), scale = overview.scale * region.cameraZoom;
-			return animate({ scale, x: width / 2 - x * scale, y: height / 2 - y * scale }, 1800);
+			return animateTo(focusedView(region), FOCUS_DURATION);
 		},
 		hover: highlight,
-		reset() { active = null; highlight(null); void animate({ ...overview }); },
-		zoom(direction) { if (!active) zoomAt(direction > 0 ? 1.25 : 0.8, width <= 700 ? width / 2 : width * 0.67, height / 2, true); },
+		reset() {
+			active = null;
+			highlight(null);
+			void animateTo({ ...overview });
+		},
+		zoom(direction) {
+			if (!active) {
+				zoomAt(
+					direction > 0 ? 1.25 : 0.8,
+					width <= 700 ? width / 2 : width * 0.67,
+					height / 2,
+					true
+				);
+			}
+		},
 		dispose() {
-			disposed = true; stop(); observer.disconnect();
-			map.removeEventListener('pointerdown', down); map.removeEventListener('pointermove', move);
-			map.removeEventListener('pointerup', up); map.removeEventListener('pointercancel', up);
-			map.removeEventListener('lostpointercapture', up); map.removeEventListener('pointerleave', leave);
-			map.removeEventListener('wheel', wheel);
-			media.removeEventListener('change', motionChange); world.remove();
+			disposed = true;
+			stopMotion();
+			observer.disconnect();
+			cachedArtwork?.dispose();
+			map.removeEventListener('pointerdown', handlePointerDown);
+			map.removeEventListener('pointermove', handlePointerMove);
+			map.removeEventListener('pointerup', handlePointerUp);
+			map.removeEventListener('pointercancel', handlePointerUp);
+			map.removeEventListener('lostpointercapture', handlePointerUp);
+			map.removeEventListener('pointerleave', handlePointerLeave);
+			map.removeEventListener('wheel', handleWheel);
+			media.removeEventListener('change', handleMotionChange);
+			world.remove();
 		}
 	};
 }

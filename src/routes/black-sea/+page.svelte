@@ -1,5 +1,6 @@
 <!-- Northern Black Sea coast of present-day Ukraine, including Crimea. -->
 <script lang="ts">
+	import Figure from '$lib/components/Figure.svelte';
 	import RegionPage from '$lib/components/RegionPage.svelte';
 	import Timeline, { type TimelineEvent } from '$lib/components/Timeline.svelte';
 
@@ -15,6 +16,39 @@
 		theater: 'https://doi.org/10.17951/rh.2017.43.11-26',
 		excavations: 'https://liberalarts.utexas.edu/ica/projects/chersonesos/excavations.html',
 		coin: 'https://rpc.ashmus.ox.ac.uk/coins/4/3842'
+	};
+
+	const images = {
+		olbia: {
+			src: '/images/black sea/olbia-ruins.jpg',
+			title: 'AncientTownOlvia.jpg',
+			credit: 'Photo: Ivengo(RUS), via Wikimedia Commons.',
+			source: 'https://commons.wikimedia.org/wiki/File:AncientTownOlvia.jpg'
+		},
+		amphorae: {
+			src: '/images/black sea/chersonesos-amphorae.jpg',
+			title: 'Херсонес Керамика.jpg',
+			credit: 'Photo: Russianname, via Wikimedia Commons.',
+			source: 'https://commons.wikimedia.org/wiki/File:Херсонес_Керамика.jpg'
+		},
+		theaterRuins: {
+			src: '/images/black sea/chersonesos-theatre-ruins.jpg',
+			title: 'Ancient theater in Chersones.JPG',
+			credit: 'Photo: Iluvatar, via Wikimedia Commons.',
+			source: 'https://commons.wikimedia.org/wiki/File:Ancient_theater_in_Chersones.JPG'
+		},
+		theater: {
+			src: '/images/black sea/chersonesos_theater.png',
+			title: 'Performance in the Greco-Roman theatre',
+			credit: 'Reconstruction by V. Golovnya; drawing by K. Lopyalo, via Chersonesos.',
+			source: 'http://www.chersonesos.org/?p=ct_map31&l=eng'
+		},
+		coin: {
+			src: '/images/black sea/Sauromates_Coin.png',
+			title: 'Stater — Sauromates II (Septimius Severus)',
+			credit: 'Photo © Heritage Auctions, via Numista.',
+			source: 'https://en.numista.com/380426'
+		}
 	};
 
 	// Dates are labels; keep the events in chronological order.
@@ -119,6 +153,14 @@
 			Greek settlement. <a href="#ref-olbia">(Makuch)</a>;
 			<a href="#ref-tyras">(“Tyras”)</a>; <a href="#ref-garrison">(Savelieva 639–42)</a>
 		</p>
+		<Figure
+			src={images.olbia.src}
+			alt="Excavated stone walls and building foundations at Olbia, with an estuary visible beyond the grassy site."
+			caption="Excavated ruins at Olbia in Mykolaiv oblast, Ukraine."
+			credit={images.olbia.credit}
+			creditUrl={images.olbia.source}
+			license="Public domain (released by the photographer)"
+		/>
 		<h3>Chersonesos and the Bosporan cities</h3>
 		<p>
 			Chersonesos combined civic institutions, its own coinage, workshops, and a farming
@@ -161,9 +203,36 @@
 				<a href="#ref-excavations">(Institute of Classical Archaeology)</a>
 			</li>
 		</ul>
+		<Figure
+			src={images.amphorae.src}
+			alt="Three large pottery storage vessels with visible repairs, displayed on metal supports against a stone wall."
+			caption="Pottery storage vessels on display at Chersonesos, photographed in August 2007."
+			credit={images.amphorae.credit}
+			creditUrl={images.amphorae.source}
+			license="CC BY 2.5"
+			licenseUrl="https://creativecommons.org/licenses/by/2.5/"
+		/>
 	{/snippet}
 
 	{#snippet building()}
+		<Figure
+			src={images.theaterRuins.src}
+			alt="Stone seating curves around an open performance area at the theatre of Chersonesos, beside surviving masonry walls."
+			caption="The surviving theatre at Chersonesos, photographed in September 2010. Compare its remains with the reconstruction below."
+			credit={images.theaterRuins.credit}
+			creditUrl={images.theaterRuins.source}
+			license="CC BY-SA 3.0"
+			licenseUrl="https://creativecommons.org/licenses/by-sa/3.0/"
+		/>
+
+		<Figure
+			src={images.theater.src}
+			alt="Black-and-white reconstruction of a performance at the theatre of Chersonesos, with spectators around the stage."
+			caption="An imagined performance in the Greco-Roman theatre of Chersonesos."
+			credit={images.theater.credit}
+			creditUrl={images.theater.source}
+		/>
+
 		<p>
 			The theatre of Chersonesos illustrates the long life of Greek public architecture in a
 			city later connected to Rome. Excavation exposed a large performance building; the
@@ -183,6 +252,14 @@
 	{/snippet}
 
 	{#snippet artifact()}
+		<Figure
+			src={images.coin.src}
+			alt="Obverse of a stater showing the diademed bust of Sauromates II facing right, surrounded by a Greek inscription."
+			caption="Portrait of Sauromates II on a stater dated 210 CE, a later issue than the 204/205 CE type discussed below."
+			credit={images.coin.credit}
+			creditUrl={images.coin.source}
+		/>
+
 		<p>
 			A gold stater issued under the Bosporan king Sauromates II in <strong>204/205 CE</strong>
 			provides a small-scale view of regional politics. <em>Roman Provincial Coinage</em>
@@ -198,9 +275,33 @@
 			catalogued specimens, rather than a claimed excavation find from a particular site.
 			<a href="#ref-coin">(RPC IV.1, 3842)</a>
 		</p>
+
 	{/snippet}
 
 	{#snippet sources()}
+		<p id="ref-olbia-image">
+			Ivengo(RUS). “<a href={images.olbia.source}>{images.olbia.title}</a>.”
+			<em>Wikimedia Commons</em>, uploaded 25 May 2008. Photograph. Public domain.
+		</p>
+		<p id="ref-amphorae-image">
+			Russianname. “<a href={images.amphorae.source}>{images.amphorae.title}</a>.”
+			25 Aug. 2007. <em>Wikimedia Commons</em>. Photograph.
+			<a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>.
+		</p>
+		<p id="ref-theater-ruins-image">
+			Iluvatar. “<a href={images.theaterRuins.source}>{images.theaterRuins.title}</a>.”
+			16 Sept. 2010. <em>Wikimedia Commons</em>. Photograph; downloaded at 1,280 pixels wide.
+			<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+		</p>
+		<p id="ref-theater-image">
+			Golovnya, V. (reconstruction), and K. Lopyalo (drawing).
+			“<a href={images.theater.source}>{images.theater.title}</a>.” <em>Chersonesos</em>.
+			Image source.
+		</p>
+		<p id="ref-coin-image">
+			Heritage Auctions. Photograph of “<a href={images.coin.source}>{images.coin.title}</a>.”
+			<em>Numista</em>, no. 380426. Image source.
+		</p>
 		<p id="ref-war">
 			Abramzon, Mikhail G., et al. “Two Hoards of Coins and Jewellery Items from the Time of
 			the Roman-Bosporan War of AD 45–49 from the Site of Artezian.”
