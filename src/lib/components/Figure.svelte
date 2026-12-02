@@ -24,9 +24,12 @@
 		credit: string;
 		/** Link to the image's source page. */
 		creditUrl?: string;
+		/** Optional license label and link, shown beside the source credit. */
+		license?: string;
+		licenseUrl?: string;
 	}
 
-	let { src, alt, caption, credit, creditUrl }: Props = $props();
+	let { src, alt, caption, credit, creditUrl, license, licenseUrl }: Props = $props();
 
 	const url = $derived(/^https?:\/\//.test(src) ? src : asset(src));
 </script>
@@ -40,6 +43,14 @@
 				<a href={creditUrl} target="_blank" rel="noopener noreferrer">{credit}</a>
 			{:else}
 				{credit}
+			{/if}
+			{#if license}
+				·
+				{#if licenseUrl}
+					<a href={licenseUrl} target="_blank" rel="noopener noreferrer">{license}</a>
+				{:else}
+					{license}
+				{/if}
 			{/if}
 		</span>
 	</figcaption>

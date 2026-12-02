@@ -1,10 +1,7 @@
 <script lang="ts">
 	import Meta from '$lib/components/Meta.svelte';
-	import { pageUrl } from '$lib/links';
+	import JourneyMap from '$lib/components/JourneyMap.svelte';
 </script>
 
-<Meta />
-
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
-<a href={pageUrl('/cyprus')}>Cyprus</a>
+<Meta description="Explore an interactive ancient-style map of Cyprus, Anatolia, and the northern Black Sea. Follow the voyage and discover the archaeology of Rome’s eastern world." />
+<JourneyMap />
