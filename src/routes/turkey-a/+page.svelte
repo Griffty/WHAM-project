@@ -67,7 +67,10 @@
 			Explore the geography and important sites of Ephesus in this interactive map below. Click on 
 				different icons to learn about different parts of the ancient city.
 			<iframe
-				width="838" height="591" data-original-width="838" data-original-height="591" src="https://www.thinglink.com/view/scene/2184379995206452068" title="Image of Ephesus Geography" type="text/html" style="border: none;" webkitallowfullscreen mozallowfullscreen allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer">
+				width="838" height="700" data-original-width="838" data-original-height="700"
+				src="https://www.thinglink.com/view/scene/2184379995206452068" title="Image of Ephesus Geography" style="border: none;"
+				allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer"
+			>
 			</iframe>
 			<script 
 				async src="//cdn.thinglink.me/jse/responsive.js">
@@ -116,12 +119,23 @@
 
 	{#snippet sources()}
 		<p>
-			<br>“Access Britannica Education Sites.” Access Sites | Britannica Education, library.eb.com/levels/referencecenter/article/Ephesus/32766. Accessed 1 Dec. 2026. <br>
-			<br>“Artemis of Ephesus (so-Called Great Artemis). Selçuk, Ephesus Museum (Selçuk, Efes Müzesi).” Selçuk, Ephesus Museum., ancientrome.ru/art/artworken/img.htm?id=9171&utm_source. Accessed 1 Dec. 2026. <br>		
-			<br>Cartwright, Mark. “Library of Celsus - World History Encyclopedia.” Library of Celsus, 22 July 2019, www.worldhistory.org/Library_of_Celsus/.<br>
-			<br>Cartwright, Mark. “Temple of Artemis at Ephesus - World History Encyclopedia.” Temple of Artemis at Ephesus, 26 July 2018, www.worldhistory.org/Temple_of_Artemis_at_Ephesus/.<br>				
-			<br>Centre, UNESCO World Heritage. “Ephesus.” UNESCO World Heritage Centre, whc.unesco.org/en/list/1018/?utm_source. Accessed 1 Dec. 2026.<br>	
-			<br>Centre, UNESCO World Heritage. “Ephesus.” UNESCO World Heritage Centre, whc.unesco.org/en/list/1018/?utm_source. Accessed 1 Dec. 2026.<br>
+			"Ephesus." <i>Britannica Library</i>, Encyclopædia Britannica, 10 Jun. 2026.
+			<a href="https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286">https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286</a>.
+		</p>
+		<p>
+			"Artemis of Ephesus (so-Called Great Artemis). Selçuk, Ephesus Museum (Selçuk, Efes Müzesi)." <i>Selçuk,
+			Ephesus Museum</i>, <a href="https://ancientrome.ru/art/artworken/img.htm?id=9171">https://ancientrome.ru/art/artworken/img.htm?id=9171</a>.
+		</p>
+		<p>
+			Cartwright, Mark. "Library of Celsus - World History Encyclopedia." <i>Library of Celsus</i>, 22 July 2019,
+			<a href="https://www.worldhistory.org/Library_of_Celsus/">https://www.worldhistory.org/Library_of_Celsus/</a>.
+		</p>
+		<p>
+			Cartwright, Mark. "Temple of Artemis at Ephesus - World History Encyclopedia." <i>Temple of Artemis at Ephesus</i>, 26 July 2018,
+			<a href="https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/">https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/</a>.
+		</p>
+		<p>
+			Centre, UNESCO World Heritage. "Ephesus." <i>UNESCO World Heritage Centre</i>, <a href="https://whc.unesco.org/en/list/1018/">https://whc.unesco.org/en/list/1018/</a>.	
 		</p>
 	{/snippet}
 </RegionPage>
