@@ -33,6 +33,7 @@
 		geography?: Snippet;
 		sites?: Snippet;
 		artifacts?: Snippet;
+		ethics?: Snippet;
 		building?: Snippet;
 		artifact?: Snippet;
 		/** MLA works cited for this page. */
@@ -49,6 +50,7 @@
 		geography,
 		sites,
 		artifacts,
+		ethics,
 		building,
 		artifact,
 		sources
@@ -72,8 +74,14 @@
 			content: artifact
 		},
 		{
-			id: 'sources',
+			id: 'ethics',
 			numeral: 'VII',
+			title: "Ethics",
+			content: ethics
+		},
+		{
+			id: 'sources',
+			numeral: 'VIII',
 			title: "Works Cited",
 			content: sources
 		}

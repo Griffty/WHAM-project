@@ -5,9 +5,16 @@
 			src="/images/cyprus/kourion-theatre.jpg"
 			alt="The Roman theatre at Kourion, seen from the top rows"
 			caption="The theatre at Kourion."
-			credit="Photo: Jane Doe, CC BY-SA 4.0, via Wikimedia Commons"
-			creditUrl="https://commons.wikimedia.org/…"
+			credit="Photo: Jane Doe"
+			creditUrl="https://commons.wikimedia.org/wiki/File:…"
+			license="CC BY-SA 4.0"
+			licenseUrl="https://creativecommons.org/licenses/by-sa/4.0"
+			source="Wikimedia Commons"
 		/>
+
+	Shows: "Photo: Jane Doe, CC BY-SA 4.0, via Wikimedia Commons", with the name linking to
+	creditUrl and the license linking to licenseUrl. license, licenseUrl and source are optional;
+	credit can also hold the whole line as plain text.
 
 	`src` is either a file in the static/ folder (starting with "/") or a full https:// URL.
 -->
@@ -20,16 +27,19 @@
 		/** What the image shows, for screen readers. */
 		alt: string;
 		caption?: string;
-		/** Who made it and its license, e.g. "Photo: Jane Doe, CC BY-SA 4.0, via Wikimedia Commons". */
+		/** Who made it, e.g. "Photo: Jane Doe" (or the whole credit line as plain text). */
 		credit: string;
-		/** Link to the image's source page. */
+		/** Link to the image's source page; makes `credit` a link. */
 		creditUrl?: string;
-		/** Optional license label and link, shown beside the source credit. */
+		/** License name, e.g. "CC BY-SA 4.0". */
 		license?: string;
+		/** Link to the license; makes `license` a link. */
 		licenseUrl?: string;
+		/** Where the image came from, e.g. "Wikimedia Commons" (shown as "via …"). */
+		source?: string;
 	}
 
-	let { src, alt, caption, credit, creditUrl, license, licenseUrl }: Props = $props();
+	let { src, alt, caption, credit, creditUrl, license, licenseUrl, source }: Props = $props();
 
 	const url = $derived(/^https?:\/\//.test(src) ? src : asset(src));
 </script>
@@ -38,21 +48,16 @@
 	<img src={url} {alt} loading="lazy" />
 	<figcaption>
 		{#if caption}<span class="caption">{caption}</span>{/if}
-		<span class="credit">
-			{#if creditUrl}
-				<a href={creditUrl} target="_blank" rel="noopener noreferrer">{credit}</a>
-			{:else}
-				{credit}
-			{/if}
-			{#if license}
-				·
-				{#if licenseUrl}
-					<a href={licenseUrl} target="_blank" rel="noopener noreferrer">{license}</a>
-				{:else}
-					{license}
-				{/if}
-			{/if}
-		</span>
+
+    <!-- Kept on few lines on purpose: line breaks here would add spaces before the commas. -->
+		<span class="credit"
+			>{#if creditUrl}<a href={creditUrl} target="_blank" rel="noopener noreferrer">{credit}</a
+				>{:else}{credit}{/if}{#if license}, {#if licenseUrl}<a
+						href={licenseUrl}
+						target="_blank"
+						rel="noopener noreferrer license">{license}</a
+					>{:else}{license}{/if}{/if}{#if source}, via {source}{/if}</span
+		>
 	</figcaption>
 </figure>
 
