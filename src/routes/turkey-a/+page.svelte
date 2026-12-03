@@ -16,9 +16,16 @@
 	Once you've picked your famous building and artifact, add their names, e.g.
 	buildingName="Library of Celsus" — they appear in the section V and VI headings.
 -->
-<script lang="ts">8
+<script lang="ts">
 	import RegionPage from '$lib/components/RegionPage.svelte';
 	import Figure from '$lib/components/Figure.svelte';
+    import Timeline, { type TimelineEvent } from '$lib/components/Timeline.svelte';
+
+	const references = {
+		library: 'https://www.worldhistory.org/Library_of_Celsus/'
+
+	};
+
 	const historyEvents: TimelineEvent[] = [
 		{
 			id: 'Beginning of the Library',
@@ -111,7 +118,10 @@
 			Explore the geography and important sites of Ephesus in this interactive map below. Click on 
 				different icons to learn about different parts of the ancient city.
 			<iframe
-				width="838" height="591" data-original-width="838" data-original-height="591" src="https://www.thinglink.com/view/scene/2184379995206452068" title="Image of Ephesus Geography" type="text/html" style="border: none;" webkitallowfullscreen mozallowfullscreen allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer">
+				width="838" height="700" data-original-width="838" data-original-height="700"
+				src="https://www.thinglink.com/view/scene/2184379995206452068" title="Image of Ephesus Geography" style="border: none;"
+				allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer"
+			>
 			</iframe>
 			<script 
 				async src="//cdn.thinglink.me/jse/responsive.js">
@@ -143,13 +153,18 @@
 			Christianity during this time. In 262 CE, a fire during the Gothic invasion destroyed the
 			library, leaving it in ruins to be rebuilt.
 		</p>
+		<Timeline
+			title="Library of Ephesus"
+			intro="From Greek foundations to the Eastern Roman period. Century dates mark broader changes rather than a single year."
+			events={historyEvents}
+		/>
 	{/snippet}
 
 	{#snippet artifact()}
 		<p>
 			A relevant artifact during this time is the statue of Artemis Ephesia representing the Goddess
 			Artemis. Made in approximately 98-117 AD and made of marble, this statue stands at 9.6 feet tall
-			and is associated with the city's religious and civic identity (Artemis of Ephesus). This representation wears an elaborate
+			and is associated with the city's religious and civic identity ("Artemis of Ephesus"). This representation wears an elaborate
 			headpiece with her arms extended outward, different than the normal representation of Artemis where she is a
 			Greek hunting Goddess associated with a bow. On her clothes are decorative images of animals and symbolic figures
 			showing the Goddesses association with nature, animals, and protection of the city. The detailed craftmanship of 
@@ -158,14 +173,30 @@
 		</p>
 	{/snippet}
 
+	{#snippet ethics()}
+		<p>
+			
+		</p>
+	{/snippet}
+
 	{#snippet sources()}
 		<p>
-			<br>“Access Britannica Education Sites.” Access Sites | Britannica Education, library.eb.com/levels/referencecenter/article/Ephesus/32766. Accessed 1 Dec. 2026. <br>
-			<br>“Artemis of Ephesus (so-Called Great Artemis). Selçuk, Ephesus Museum (Selçuk, Efes Müzesi).” Selçuk, Ephesus Museum., ancientrome.ru/art/artworken/img.htm?id=9171&utm_source. Accessed 1 Dec. 2026. <br>		
-			<br>Cartwright, Mark. “Library of Celsus - World History Encyclopedia.” Library of Celsus, 22 July 2019, www.worldhistory.org/Library_of_Celsus/.<br>
-			<br>Cartwright, Mark. “Temple of Artemis at Ephesus - World History Encyclopedia.” Temple of Artemis at Ephesus, 26 July 2018, www.worldhistory.org/Temple_of_Artemis_at_Ephesus/.<br>				
-			<br>Centre, UNESCO World Heritage. “Ephesus.” UNESCO World Heritage Centre, whc.unesco.org/en/list/1018/?utm_source. Accessed 1 Dec. 2026.<br>	
-			<br>Centre, UNESCO World Heritage. “Ephesus.” UNESCO World Heritage Centre, whc.unesco.org/en/list/1018/?utm_source. Accessed 1 Dec. 2026.<br>
+			"Artemis of Ephesus (So-Called Great Artemis)." <i>History of Ancient Rome</i>, photograph by
+			Egisto Sani, 2018, <a href="https://ancientrome.ru/art/artworken/img.htm?id=9171">https://ancientrome.ru/art/artworken/img.htm?id=9171</a>.
+		</p>
+		<p>
+			Cartwright, Mark. "Library of Celsus." <i>World History Encyclopedia</i>, 22 July 2019, <a href="https://www.worldhistory.org/Library_of_Celsus/">https://www.worldhistory.org/Library_of_Celsus/</a>.
+		</p>
+		<p>
+			---. "Temple of Artemis at Ephesus." <i>World History Encyclopedia</i>, 26 July 2018,
+			<a href="https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/">https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/</a>.
+		</p>
+		<p>
+			"Ephesus." <i>Britannica Library</i>, Encyclopædia Britannica, 10 June 2026,
+			<a href="https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286">https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286</a>.
+		</p>
+		<p>
+			"Ephesus." <i>UNESCO World Heritage Centre</i>, <a href="https://whc.unesco.org/en/list/1018/">https://whc.unesco.org/en/list/1018/</a>.	
 		</p>
 	{/snippet}
 </RegionPage>
