@@ -19,6 +19,50 @@
 <script lang="ts">
 	import RegionPage from '$lib/components/RegionPage.svelte';
 	import Figure from '$lib/components/Figure.svelte';
+	const historyEvents: TimelineEvent[] = [
+		{
+			id: 'Beginning of the Library',
+			date: '114 CE',
+			title: 'Construction of the Library is Commisioned',
+			description: 'The Library of Celsus was commissioned by Tiberius Julius Celsus Polemaeanus, a Roman senator and governor of the province of Asia. The library was built to honor his father, Celsus, who had died the same year and was buried in a tomb beneath the library.',
+			source: { label: '"Library of Celsus"', href: references.library }
+		},
+		{
+			id: 'Connection to Christianity',
+			date: '1st c. CE',
+			title: 'Introduction of Christianity',
+			description: 'The library became a center for the spread of Christianity when Paul the Apostle came to Ephesus in the 1st century CE. Due to the religions reliability on written texts, the library was a resource for christians continuing the religion through writing being housed in the library.',
+			source: { label: '"Library of Celsus"', href: references.library }
+		},
+		{
+			id: 'Gothic Invasion',
+			date: '262 CE',
+			title: 'Destruction of the Library',
+			description: 'During the Gothic invasion of the city, the library was destroyed by a raging fire leaving it in ruin. It was later rebuilt in late 4th century CE and continued to serve its purpose as a tomb and center for written texts.',
+			source: { label: '"Library of Celsus"', href: references.library }
+		},
+		{
+			id: 'Rebuilding of the Library',
+			date: 'Late 4th c. CE',
+			title: 'Rebuilding of the Library and Continued Use',
+			description: 'The library was rebuilt in the late 4th century CE with additions being made to the front facade. This iteration of the library continued to serve a role in the spread of Christianity hosting a council of bishops in 431 CE. A basilica was added in 6th century CE. ',
+			source: { label: '"Library of Celsus"', href: references.library }
+		},
+		{
+			id: 'Further Destruction',
+			date: '10th c. CE',
+			title: 'Further Destruction of the Library',
+			description: 'In the 10th century CE, the library was destroyed again by an earthquake. The library was not rebuilt after this event and continued to be in ruins until modern excavations began in the 20th century.',
+			source: { label: '"Library of Celsus"', href: references.library }
+		},
+		{
+			id: 'Excavation of the Library',
+			date: '1904 CE',
+			title: 'Modern Excavation of the Library',
+			description: 'Modern excavations of the Library of Celsus began in 1904, revealing the structure and artifacts that had been buried for centuries. The facade of the library was partially reassembled and later partially restored. Statues in the library were taken to Vienna and replaced by copies that stand in the ruins today.',
+			source: { label: '"Library of Celsus"', href: references.library }
+		}
+	];
 </script>
 	
 <RegionPage
