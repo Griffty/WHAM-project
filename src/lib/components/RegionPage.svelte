@@ -113,7 +113,7 @@
 
 		<div class="sections">
 			{#each sections as section (section.id)}
-				<section id={section.id}>
+				<section id={section.id} class:works-cited={section.id === 'sources'}>
 					<h2><span class="numeral">{section.numeral}.</span> {section.title}</h2>
 					{#if section.content}
 						{@render section.content()}
@@ -246,19 +246,6 @@
 		color: var(--color-muted);
 	}
 
-	/* MLA works cited: hanging indent */
-	.works-cited :global(p),
-	.works-cited :global(li) {
-		padding-left: 2em;
-		text-indent: -2em;
-	}
-
-	.works-cited :global(ul),
-	.works-cited :global(ol) {
-		padding: 0;
-		list-style: none;
-	}
-
 	@media (min-width: 960px) {
 		.region-body {
 			grid-template-columns: 220px 1fr;
@@ -269,5 +256,11 @@
 			position: sticky;
 			top: calc(var(--nav-height) + 1.5rem);
 		}
+	}
+
+	/* MLA works cited: each <p> is one entry, with a hanging indent */
+	.works-cited :global(p) {
+		padding-left: 2em;
+		text-indent: -2em;
 	}
 </style>
