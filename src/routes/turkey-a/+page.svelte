@@ -154,7 +154,7 @@
 			library, leaving it in ruins to be rebuilt.
 		</p>
 		<Timeline
-			title="Library of Ephesus"
+			title="Library of Celsus"
 			intro="From Greek foundations to the Eastern Roman period. Century dates mark broader changes rather than a single year."
 			events={historyEvents}
 		/>
@@ -175,8 +175,15 @@
 
 	{#snippet ethics()}
 		<p>
-			
+			The Library of Celsus is one of Turkey's top tourist attractions today, which brings a lot of money into the city. This also means 
+			that the foot traffic can affect the historic site and its architectural integrity. The attention this site has brought to the community 
+			can be seen as both a good and bad thing through an ethical lens: it brings money and recognition to the city, but the historic place is 
+			being worn down in the process. Currently, Turkey is taking action to limit the environmental impact and visitor numbers per day in order 
+			to minimize the damage done to the site and surrounding area (Library of Celsus). This limitation will look to maximize the educational 
+			value that tourists get from this site as well as the experience of seeing this historical landmark while also keeping the revenue stream 
+			flowing to keep the city prosperous. 
 		</p>
+
 	{/snippet}
 
 	{#snippet sources()}
@@ -197,6 +204,9 @@
 		</p>
 		<p>
 			"Ephesus." <i>UNESCO World Heritage Centre</i>, <a href="https://whc.unesco.org/en/list/1018/">https://whc.unesco.org/en/list/1018/</a>.	
+		</p>
+		<p>
+			“Library of Celsus (Ephesus) History.” <i>TravelSetu.Com - Personalized Tour Packages From Multiple Local Destination Experts</i> <a href="https://travelsetu.com/guide/library-of-celsus-tourism/library-of-celsus-tourism-history">https://travelsetu.com/guide/library-of-celsus-tourism/library-of-celsus-tourism-history</a>.
 		</p>
 	{/snippet}
 </RegionPage>
