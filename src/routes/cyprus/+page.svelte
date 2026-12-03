@@ -31,21 +31,32 @@
 			world to the island" (Department of Greek and Roman Art). Officials who resided in Paphos ruled the island from Alexandria.
 			Later on, Cyprus, which included the region of Pyla-Koutsopetria, was annexed by Cato the Younger of Rome in 58 BCE (Gordon, "Cyprus" 1).
 			Cyprus was then "briefly ceded to Cleopatra VII of Egypt by Julius Caesar" (Bowman et al.). It became a Roman province again
-			after the Battle of Actium where Octavium (later Augustus), Caesar's heir, defeated Antony and Cleopatra in 31 BCE (Bowman et al.).
+			after the Battle of Actium where Octavian (later Augustus), Caesar's heir, defeated Antony and Cleopatra in 31 BCE (Bowman et al.).
 		</p>
 	{/snippet}
 
 	{#snippet geography()}
 		<!-- <p>[II. Geography and resources: landscape, climate, and the resources that mattered to Rome.]</p> -->
+		<p>
+			Cyprus is the third-largest island in the Mediterranean with 9,251 sq. km (Gordon, "Cyprus" 3). 
+			The Troodos Massif, which is nearly 2,000 meters high, was an important mountain range that held copper and timber, two key 
+			natural resources on the island (3). Copper was essential for the local production of bronze tools, weapons, and coins, 
+			and was also exported (3).
+		</p>
 
-		Pyla-Koutsopetria is located along the east coast of Larnaca, where a late 19th-century archaeologist Luigi Palma de Cesnola conducted
-		excavations in the region, which produced "impressive finds dating to almost every period from the Late Bronze Age to the Venetian times"
-		(Caraher 82).
+		<p>
+			Pyla-Koutsopetria is located along the southeast coast of Cyprus, in the Pyla area (highlighted in green on the map) of the Larnaca District.
+			The area includes "active deposits and landforms" of beach sand and dunes, while older ones include marine terraces and uplands over older bedrock (Caraher et al. 85).
+			Trade was important for the region, where a "major road running inland"
+			carried farm goods such as olive oil from the island's interior to the coast (88).
+			The goods were then exported off the island by ship from what is likely an ancient harbor based on "soil cores from a low-lying sandy area" (85).
+			The harbor has since become infilled and is not visible today (85).
+		</p>
 
 		<Figure
 			src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/LarnacaDistrictPyla.png/1920px-LarnacaDistrictPyla.png"
-			alt="Map of the Larnaca region"
-			caption="Map of the Larnaca region"
+			alt="Map of the Larnaca District (yellow) with the Pyla area (green)."
+			caption="Pyla-Koutsopetria, located in the Pyla area (green) east of Larnaca."
 			credit="Xaris333"
 			creditUrl="https://commons.wikimedia.org/wiki/File:LarnacaDistrictPyla.png"
 			license="CC BY-SA 4.0"
@@ -83,8 +94,14 @@
 			allegedly to protect the rights of Turkish Cypriots (102). As a result, the island has been split into the Republic of Cyprus
 			in the south and the Turkish Republic of Northern Cyprus ("TRNC") in the north, which only Turkey recognizes (102-103).
 			Due to this split, neither side feels completely united or legitimate; therefore, they lean on tourism, which is not just about
-			visitors or the economy: it gives each side a way to tell its own story (102).	
+			visitors or the economy: it gives each side a way to tell its own story (102).
 		</p>
+
+		<!-- <p>
+			, where a late 19th-century archaeologist Luigi Palma de Cesnola conducted
+			excavations in the region, which produced "impressive finds dating to almost every period from the Late Bronze Age to the Venetian times"
+			(Caraher et al. 82). 
+		</p> -->
 	{/snippet}
 
 	{#snippet building()}
