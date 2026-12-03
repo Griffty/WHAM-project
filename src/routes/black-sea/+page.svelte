@@ -20,31 +20,31 @@
 
 	const images = {
 		olbia: {
-			src: '/images/black sea/olbia-ruins.jpg',
+			src: '/images/black-sea/olbia-ruins.jpg',
 			title: 'AncientTownOlvia.jpg',
 			credit: 'Photo: Ivengo(RUS), via Wikimedia Commons.',
 			source: 'https://commons.wikimedia.org/wiki/File:AncientTownOlvia.jpg'
 		},
 		amphorae: {
-			src: '/images/black sea/chersonesos-amphorae.jpg',
+			src: '/images/black-sea/chersonesos-amphorae.jpg',
 			title: 'Херсонес Керамика.jpg',
 			credit: 'Photo: Russianname, via Wikimedia Commons.',
 			source: 'https://commons.wikimedia.org/wiki/File:Херсонес_Керамика.jpg'
 		},
 		theaterRuins: {
-			src: '/images/black sea/chersonesos-theatre-ruins.jpg',
+			src: '/images/black-sea/chersonesos-theatre-ruins.jpg',
 			title: 'Ancient theater in Chersones.JPG',
 			credit: 'Photo: Iluvatar, via Wikimedia Commons.',
 			source: 'https://commons.wikimedia.org/wiki/File:Ancient_theater_in_Chersones.JPG'
 		},
 		theater: {
-			src: '/images/black sea/chersonesos_theater.png',
+			src: '/images/black-sea/chersonesos_theater.png',
 			title: 'Performance in the Greco-Roman Theatre',
 			credit: 'Reconstruction by V. Golovnya; drawing by K. Lopyalo, via Chersonesos.',
 			source: 'http://www.chersonesos.org/?p=ct_map31&l=eng'
 		},
 		coin: {
-			src: '/images/black sea/Sauromates_Coin.png',
+			src: '/images/black-sea/Sauromates_Coin.jpg',
 			title: 'Stater — Sauromates II (Septimius Severus)',
 			credit: 'Photo © Heritage Auctions, via Numista.',
 			source: 'https://en.numista.com/380426'
