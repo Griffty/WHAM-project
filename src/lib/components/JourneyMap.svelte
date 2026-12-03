@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
 	import { fly } from 'svelte/transition';
-	import { goto } from '$app/navigation';
+	import { goto, replaceState } from '$app/navigation';
+	import { page } from '$app/state';
 	import { basemap } from '$lib/map/basemap';
 	import { pageUrl } from '$lib/links';
 	import { regions, type JourneyRegion } from '$lib/map/journey';
@@ -18,6 +19,7 @@
 	let hovered = $state<string | null>(null);
 	let departing = $state<string | null>(null);
 	let navigating = $state(false);
+	let journeyFrom = $state<JourneyRegion | undefined>();
 	let reducedMotion = $state(false);
 	let navigationVersion = 0;
 	const destination = $derived(regions.find(region => region.id === departing));
@@ -25,6 +27,8 @@
 
 	onMount(() => {
 		let cancelled = false;
+		const from = regions.find(region => region.id === page.url.searchParams.get('from'));
+		const to = regions.find(region => region.id === page.url.searchParams.get('to'));
 		const motion = matchMedia('(prefers-reduced-motion: reduce)');
 		const updateMotion = () => {
 			reducedMotion = motion.matches;
@@ -57,6 +61,16 @@
 				}
 				atlas = controller;
 				status = 'ready';
+				await tick();
+				if (cancelled) return;
+				if (page.url.searchParams.has('from') || page.url.searchParams.has('to')) {
+					// Consume the request so reload/back navigation does not replay it.
+					const url = new URL(page.url);
+					url.searchParams.delete('from');
+					url.searchParams.delete('to');
+					replaceState(url, page.state);
+				}
+				if (to) void enter(to, undefined, from);
 			})
 			.catch(() => {
 				if (!cancelled) status = 'flat';
@@ -75,7 +89,7 @@
 		atlas?.hover(id);
 	}
 
-	async function enter(region: JourneyRegion, event?: MouseEvent) {
+	async function enter(region: JourneyRegion, event?: MouseEvent, from?: JourneyRegion) {
 		if (
 			event &&
 			(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
@@ -86,8 +100,16 @@
 		if (departing) return;
 		const version = ++navigationVersion;
 		departing = region.id;
+		if (from && from.id !== region.id) {
+			journeyFrom = from;
+			await atlas?.focus(from.id, { immediate: true });
+			if (version !== navigationVersion) return;
+			await atlas?.reset();
+			if (version !== navigationVersion) return;
+		}
 		await atlas?.focus(region.id);
 		if (version !== navigationVersion) return;
+		journeyFrom = undefined;
 		await tick();
 		if (version === navigationVersion && !navigating) regionDialog.showModal();
 	}
@@ -108,8 +130,9 @@
 		navigationVersion++;
 		regionDialog.close();
 		departing = null;
+		journeyFrom = undefined;
 		hovered = null;
-		atlas?.reset();
+		void atlas?.reset();
 	}
 
 	function handleKeydown(event: KeyboardEvent) {
@@ -152,6 +175,18 @@
 			</svg>
 		</div>
 		<div class="map-shade"></div>
+
+		{#if journeyFrom && destination}
+			<div
+				class="journey-transfer"
+				role="status"
+				in:fly={{ y: 10, duration: reducedMotion ? 0 : 300 }}
+				out:fly={{ y: -6, duration: reducedMotion ? 0 : 180 }}
+			>
+				<p class="eyebrow">Following the voyage</p>
+				<p class="transfer-stops">{journeyFrom.label} <span>to</span> {destination.label}</p>
+			</div>
+		{/if}
 
 		<div class="map-pins" bind:this={pinLayer}>
 			{#each regions as region (region.id)}
@@ -416,6 +451,28 @@
 		left: clamp(1.5rem, 4vw, 4.5rem);
 		width: min(28vw, 350px);
 		pointer-events: none;
+	}
+
+	.journey-transfer {
+		position: absolute;
+		top: clamp(2.5rem, 5vh, 4rem);
+		left: clamp(1.5rem, 4vw, 4.5rem);
+		max-width: calc(100% - 6rem);
+		pointer-events: none;
+	}
+
+	.transfer-stops {
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(1.25rem, 3vw, 2rem);
+		line-height: 1.4;
+	}
+
+	.transfer-stops span {
+		font-family: var(--font-sans);
+		font-style: italic;
+		font-size: 0.8em;
+		color: var(--atlas-muted);
 	}
 
 	.eyebrow {

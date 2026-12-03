@@ -4,9 +4,9 @@ import { createBasemapCache } from './basemap-cache';
 import { regions, project, type JourneyRegion } from './journey';
 
 export interface AtlasController {
-	focus(id: string): Promise<void>;
+	focus(id: string, options?: { immediate?: boolean }): Promise<void>;
 	hover(id: string | null): void;
-	reset(): void;
+	reset(): Promise<void>;
 	zoom(direction: number): void;
 	dispose(): void;
 }
@@ -476,19 +476,25 @@ export async function createAtlas({
 	media.addEventListener('change', handleMotionChange);
 
 	return {
-		focus(id) {
+		focus(id, options = {}) {
 			const region = regions.find(r => r.id === id);
 			if (!region || disposed) return Promise.resolve();
 			active = id;
 			highlight(id);
 			updateLabelVisibility();
+			if (options.immediate) {
+				stopMotion();
+				view = focusedView(region);
+				render();
+				return Promise.resolve();
+			}
 			return animateTo(focusedView(region), FOCUS_DURATION);
 		},
 		hover: highlight,
 		reset() {
 			active = null;
 			highlight(null);
-			void animateTo({ ...overview });
+			return animateTo({ ...overview });
 		},
 		zoom(direction) {
 			if (!active) {

@@ -1,7 +1,7 @@
 <!--
 	Shared layout for every region page (Cyprus, Black Sea, Turkey A, Turkey B).
 
-	It always shows the same six sections, in the same order, with the same headings.
+	It shows six topic sections, Works Cited, and journey navigation in that order.
 	A region page passes in its text as "snippets" — one per section:
 
 		<RegionPage region="Cyprus" author="Daniel">
@@ -16,6 +16,7 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
 	import Meta from '$lib/components/Meta.svelte';
+	import JourneyPager from '$lib/components/JourneyPager.svelte';
 
 	interface Props {
 		/** Region name, shown as the page title, e.g. "Cyprus". */
@@ -82,10 +83,9 @@
 		{
 			id: 'sources',
 			numeral: 'VIII',
-			title: "Works Cited",
+			title: 'Works Cited',
 			content: sources
 		}
-
 	]);
 </script>
 
@@ -113,9 +113,6 @@
 						</a>
 					</li>
 				{/each}
-				<!-- {#if sources}
-					<li><a href="#works-cited"><span class="numeral">VII</span> Works cited</a></li>
-				{/if} -->
 			</ol>
 		</nav>
 
@@ -130,6 +127,7 @@
 					{/if}
 				</section>
 			{/each}
+			<JourneyPager />
 		</div>
 	</div>
 </article>

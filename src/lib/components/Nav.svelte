@@ -1,15 +1,13 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { pageUrl } from '$lib/links';
+	import { regions } from '$lib/map/journey';
 	import type { RouteId } from '$app/types';
 
-	// Add new pages here to show them in the nav bar.
+	// Keep the navigation in the same order as the map and region footers.
 	const links: { route: RouteId; label: string }[] = [
 		{ route: '/', label: 'Home' },
-		{ route: '/cyprus', label: 'Cyprus' },
-		{ route: '/black-sea', label: 'Black Sea' },
-		{ route: '/turkey-a', label: 'Turkey A' },
-		{ route: '/turkey-b', label: 'Turkey B' }
+		...regions.map(({ route, label }) => ({ route, label }))
 	];
 
 	let open = $state(false);
