@@ -136,7 +136,7 @@
 			Moore, R. Scott, et al. "Pyla-Koutsopetria Archaeological Project I: Pedestrian Survey." <i>Open Context</i>, 26 Nov. 2021, <a href="https://opencontext.org/projects/3f6dcd13-a476-488e-ed10-47d25513fcb2">https://opencontext.org/projects/3f6dcd13-a476-488e-ed10-47d25513fcb2</a>.
 		</p>
 		<p>
-			Xaris333. "LarnacaDistrictPyla.png." <i>Wikimedia Commons</i>, 19 Sept. 2018,
+			Xaris333. "LarnacaDistrictPyla.png." <i>Wikimedia Commons</i>, 29 Dec. 2018,
 			<a href="https://commons.wikimedia.org/wiki/File:LarnacaDistrictPyla.png">https://commons.wikimedia.org/wiki/File:LarnacaDistrictPyla.png</a>.
 		</p>
 	{/snippet}
