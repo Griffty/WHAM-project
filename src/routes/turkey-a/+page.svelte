@@ -108,7 +108,7 @@
 		<p>
 			A relevant artifact during this time is the statue of Artemis Ephesia representing the Goddess
 			Artemis. Made in approximately 98-117 AD and made of marble, this statue stands at 9.6 feet tall
-			and is associated with the city's religious and civic identity (Artemis of Ephesus). This representation wears an elaborate
+			and is associated with the city's religious and civic identity ("Artemis of Ephesus"). This representation wears an elaborate
 			headpiece with her arms extended outward, different than the normal representation of Artemis where she is a
 			Greek hunting Goddess associated with a bow. On her clothes are decorative images of animals and symbolic figures
 			showing the Goddesses association with nature, animals, and protection of the city. The detailed craftmanship of 
@@ -119,23 +119,22 @@
 
 	{#snippet sources()}
 		<p>
-			"Ephesus." <i>Britannica Library</i>, Encyclopædia Britannica, 10 Jun. 2026.
-			<a href="https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286">https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286</a>.
+			"Artemis of Ephesus (So-Called Great Artemis)." <i>History of Ancient Rome</i>, photograph by
+			Egisto Sani, 2018, <a href="https://ancientrome.ru/art/artworken/img.htm?id=9171">https://ancientrome.ru/art/artworken/img.htm?id=9171</a>.
 		</p>
 		<p>
-			"Artemis of Ephesus (so-Called Great Artemis). Selçuk, Ephesus Museum (Selçuk, Efes Müzesi)." <i>Selçuk,
-			Ephesus Museum</i>, <a href="https://ancientrome.ru/art/artworken/img.htm?id=9171">https://ancientrome.ru/art/artworken/img.htm?id=9171</a>.
+			Cartwright, Mark. "Library of Celsus." <i>World History Encyclopedia</i>, 22 July 2019, <a href="https://www.worldhistory.org/Library_of_Celsus/">https://www.worldhistory.org/Library_of_Celsus/</a>.
 		</p>
 		<p>
-			Cartwright, Mark. "Library of Celsus - World History Encyclopedia." <i>Library of Celsus</i>, 22 July 2019,
-			<a href="https://www.worldhistory.org/Library_of_Celsus/">https://www.worldhistory.org/Library_of_Celsus/</a>.
-		</p>
-		<p>
-			Cartwright, Mark. "Temple of Artemis at Ephesus - World History Encyclopedia." <i>Temple of Artemis at Ephesus</i>, 26 July 2018,
+			---. "Temple of Artemis at Ephesus." <i>World History Encyclopedia</i>, 26 July 2018,
 			<a href="https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/">https://www.worldhistory.org/Temple_of_Artemis_at_Ephesus/</a>.
 		</p>
 		<p>
-			Centre, UNESCO World Heritage. "Ephesus." <i>UNESCO World Heritage Centre</i>, <a href="https://whc.unesco.org/en/list/1018/">https://whc.unesco.org/en/list/1018/</a>.	
+			"Ephesus." <i>Britannica Library</i>, Encyclopædia Britannica, 10 June 2026,
+			<a href="https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286">https://libraries-state-ma-us.ezproxywit.flo.org/login?eburl=https%3A%2F%2Flibrary-eb-com.ezproxywit.flo.org&ebtarget=%2Flevels%2Freferencecenter%2Farticle%2FEphesus%2F32766&ebboatid=301286</a>.
+		</p>
+		<p>
+			"Ephesus." <i>UNESCO World Heritage Centre</i>, <a href="https://whc.unesco.org/en/list/1018/">https://whc.unesco.org/en/list/1018/</a>.	
 		</p>
 	{/snippet}
 </RegionPage>

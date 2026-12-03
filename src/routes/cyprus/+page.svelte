@@ -72,7 +72,7 @@
 		</p> -->
 
 		<p>
-			Rome took control of Cyprus in 58 BCE, but Greek stayed the official language (Gordon 110).
+			Rome took control of Cyprus in 58 BCE, but Greek stayed the official language (Gordon, "Making Frontiers" 110).
 		</p>
 	{/snippet}
 
@@ -89,10 +89,10 @@
 	{#snippet ethics()}
 		<p>
 			"The Cyprus problem" refers to the challenge of uniting Cyprus as one nation, made up of the Greek Christian majority and
-			the Turkish Muslim minority. This problem dates back to the Ottoman conquest in 1571 and remains unresolved today (Gordon, "Frontiers" 102).
+			the Turkish Muslim minority. This problem dates back to the Ottoman conquest in 1571 and remains unresolved today (Gordon, "Making Frontiers" 102).
 			In 1974, Greece's military government backed a coup, which led to Turkey invading the northern third of the island,
 			allegedly to protect the rights of Turkish Cypriots (102). As a result, the island has been split into the Republic of Cyprus
-			in the south and the Turkish Republic of Northern Cyprus ("TRNC") in the north, which only Turkey recognizes (102-103).
+			in the south and the Turkish Republic of Northern Cyprus ("TRNC") in the north, which only Turkey recognizes (102-03).
 			Due to this split, neither side feels completely united or legitimate; therefore, they lean on tourism, which is not just about
 			visitors or the economy: it gives each side a way to tell its own story (102).
 		</p>
@@ -114,18 +114,18 @@
 
 	{#snippet sources()}
 		<p>
-			Bowman, John S., et al. "Cyprus". <i>Encyclopedia Britannica</i>, 1 Dec. 2026,
+			Bowman, John S., et al. "Cyprus." <i>Encyclopedia Britannica</i>, 1 Dec. 2026,
 			<a href="https://www.britannica.com/place/Cyprus">https://www.britannica.com/place/Cyprus</a>.
 		</p>
 		<p>
-			Caraher, William, et al. "Surveying Late Antique Cyprus." <i>Near Eastern Archaeology</i>, vol. 71, no. 1/2, Mar. 2008, pp. 82-89. EBSCOhost, <a href="https://doi.org/10.1086/NEA20361351">https://doi.org/10.1086/NEA20361351</a>.
+			Caraher, William, et al. "Surveying Late Antique Cyprus." <i>Near Eastern Archaeology</i>, vol. 71, no. 1/2, Mar. 2008, pp. 82-89. <i>EBSCOhost</i>, <a href="https://doi.org/10.1086/NEA20361351">https://doi.org/10.1086/NEA20361351</a>.
 		</p>
 		<p>
 			Department of Greek and Roman Art. "Hellenistic and Roman Cyprus." <i>Heilbrunn Timeline of Art History</i>,
 			The Metropolitan Museum of Art, 1 Oct. 2004, <a href="https://www.metmuseum.org/toah/hd/hcyp/hd_hcyp.htm">https://www.metmuseum.org/toah/hd/hcyp/hd_hcyp.htm</a>.
 		</p>		
 		<p>
-			Gordon, Jody M. "Cyprus." <i>A Companion to the Archaeology of the Roman Empire</i>, edited by Barbara Burrell, Wiley Blackwell, 2024, pp. 632-659.
+			Gordon, Jody M. "Cyprus." <i>A Companion to the Archaeology of the Roman Empire</i>, edited by Barbara Burrell, Wiley Blackwell, 2024, pp. 632-59.
 		</p>
 		<p>
 			---. "Making Frontiers in Modern Cyprus: Roman Archaeology as 'Touristic Archaeology'
@@ -133,7 +133,11 @@
 			edited by Darian Marie Totten and Kathryn Lafrenz Samuels, Journal of Roman Archaeology, 2012, pp. 99-117.
 		</p>
 		<p>
-			Moore, R. Scott, et al. "Pyla-Koutsopetria Archaeological Project I: Pedestrian Survey." <i>Open Context</i>, Open Context, 26 Nov. 2021, <a href="https://opencontext.org/projects/3f6dcd13-a476-488e-ed10-47d25513fcb2">https://opencontext.org/projects/3f6dcd13-a476-488e-ed10-47d25513fcb2</a>. 
+			Moore, R. Scott, et al. "Pyla-Koutsopetria Archaeological Project I: Pedestrian Survey." <i>Open Context</i>, 26 Nov. 2021, <a href="https://opencontext.org/projects/3f6dcd13-a476-488e-ed10-47d25513fcb2">https://opencontext.org/projects/3f6dcd13-a476-488e-ed10-47d25513fcb2</a>.
+		</p>
+		<p>
+			Xaris333. "LarnacaDistrictPyla.png." <i>Wikimedia Commons</i>, 19 Sept. 2018,
+			<a href="https://commons.wikimedia.org/wiki/File:LarnacaDistrictPyla.png">https://commons.wikimedia.org/wiki/File:LarnacaDistrictPyla.png</a>.
 		</p>
 	{/snippet}
 </RegionPage>
