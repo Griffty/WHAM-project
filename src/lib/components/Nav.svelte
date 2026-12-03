@@ -26,7 +26,19 @@
 <header class="nav">
 	<div class="container nav-inner">
 		<a class="brand" href={pageUrl('/')}>
-			<svg class="amphora" viewBox="0 0 24 24" aria-hidden="true">
+			<!-- Size and colors are repeated here so the icon looks right even before the CSS loads. -->
+			<svg
+				class="amphora"
+				viewBox="0 0 24 24"
+				width="28"
+				height="28"
+				fill="none"
+				stroke="#b8864b"
+				stroke-width="1.4"
+				stroke-linecap="round"
+				stroke-linejoin="round"
+				aria-hidden="true"
+			>
 				<path
 					d="M9 2.5h6M10 2.5V6M14 2.5V6M10 4C7 4 6.5 6 7 8.5M14 4c3 0 3.5 2 3 4.5M10 6C6 7.5 5 10 5 12.5 5 16 8.5 19 12 21c3.5-2 7-5 7-8.5 0-2.5-1-5-5-6.5M12 21v1.5"
 				/>

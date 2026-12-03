@@ -48,7 +48,8 @@
 	<img src={url} {alt} loading="lazy" />
 	<figcaption>
 		{#if caption}<span class="caption">{caption}</span>{/if}
-		<!-- Kept on few lines on purpose: line breaks here would add spaces before the commas. -->
+
+    <!-- Kept on few lines on purpose: line breaks here would add spaces before the commas. -->
 		<span class="credit"
 			>{#if creditUrl}<a href={creditUrl} target="_blank" rel="noopener noreferrer">{credit}</a
 				>{:else}{credit}{/if}{#if license}, {#if licenseUrl}<a
