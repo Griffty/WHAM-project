@@ -33,7 +33,7 @@
 		history?: Snippet;
 		geography?: Snippet;
 		sites?: Snippet;
-		artifacts?: Snippet;
+		artifactTypes?: Snippet;
 		ethics?: Snippet;
 		building?: Snippet;
 		artifact?: Snippet;
@@ -50,7 +50,7 @@
 		history,
 		geography,
 		sites,
-		artifacts,
+		artifactTypes,
 		ethics,
 		building,
 		artifact,
@@ -61,7 +61,7 @@
 		{ id: 'history', numeral: 'I', title: 'History under Rome', content: history },
 		{ id: 'geography', numeral: 'II', title: 'Geography and resources', content: geography },
 		{ id: 'sites', numeral: 'III', title: 'Major sites and culture', content: sites },
-		{ id: 'artifact-types', numeral: 'IV', title: 'Artifact types', content: artifacts },
+		{ id: 'artifact-types', numeral: 'IV', title: 'Artifact types', content: artifactTypes },
 		{
 			id: 'famous-building',
 			numeral: 'V',

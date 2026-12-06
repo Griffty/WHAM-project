@@ -130,7 +130,7 @@
 		 
 	{/snippet}
 
-	{#snippet artifacts()}
+	{#snippet artifactTypes()}
 		<p>
 			Archaeological excavations in Ephesus have found many artifacts such as ceramics, metal tools, coins, glassware,
 			and animal bones. Pottery such as pots, bowls, plates, cups, and oil lamps have been found both made within Ephesus and 

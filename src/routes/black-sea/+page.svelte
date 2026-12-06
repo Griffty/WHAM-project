@@ -178,7 +178,7 @@
 		</p>
 	{/snippet}
 
-	{#snippet artifacts()}
+	{#snippet artifactTypes()}
 		<ul>
 			<li>
 				<strong>Amphorae and pottery:</strong> transport containers, tableware, and their fragments

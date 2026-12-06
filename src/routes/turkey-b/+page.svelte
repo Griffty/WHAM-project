@@ -79,7 +79,7 @@
 		</p>
 	{/snippet}
 
-	{#snippet artifacts()}
+	{#snippet artifactTypes()}
 		<p>Statues were a big artifact in Galatia like the Dying Gaul, 
 			which is a roman copy of a sculpture. Latin inscriptions from Perga, 
 			which identified Galtia and Pamphylias as a Roman province. There were 
