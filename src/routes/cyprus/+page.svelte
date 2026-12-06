@@ -1,20 +1,5 @@
 <!--
 	Cyprus region page, written by Daniel.
-
-	Replace each [bracketed] placeholder with your own text. Use normal HTML inside each section:
-	<p> for paragraphs, <h3> for sub-headings, <ul>/<li> for lists, and MLA in-text citations like (Smith 42).
-
-	Images: put the file in static/images/cyprus/ and add it like this (the credit is required):
-		<Figure
-			src="/images/cyprus/my-photo.jpg"
-			alt="What the image shows"
-			caption="Short caption."
-			credit="Photo: Name, CC BY-SA 4.0, via Wikimedia Commons"
-			creditUrl="https://link-to-the-source-page"
-		/>
-
-	Once you've picked your famous building and artifact, add their names, e.g.
-	buildingName="Library of Celsus" — they appear in the section V and VI headings.
 -->
 <script lang="ts">
 	import Figure from '$lib/components/Figure.svelte';
@@ -32,11 +17,10 @@
 >
 	{#snippet history()}
 		<p>
-			Around 300 BCE, Cyprus was controlled by the Ptolemies (Egypt), who "introduced the political and cultural institutions of the Hellenistic
-			world to the island" (Department of Greek and Roman Art). A Ptolemaic official "ruled from the new capital of Nea Paphos" (Gordon, "Cyprus" 635).
-			Later on, Cyprus, which included the region of Pyla-Koutsopetria, was annexed by Cato the Younger of Rome in 58 BCE (632).
-			Cyprus was then "briefly ceded to Cleopatra VII of Egypt by Julius Caesar" (Bowman et al.). It became a Roman province again
-			after the Battle of Actium where Octavian (later Augustus), Caesar's heir, defeated Antony and Cleopatra in 31 BCE (Bowman et al.).
+			Around 300 BCE, Cyprus was controlled by the Ptolemies (Egypt), who "introduced the political and cultural institutions of the Hellenistic world to the island" (Department of Greek and Roman Art). A Ptolemaic official "ruled from the new capital of Nea Paphos" (Gordon, "Cyprus" 635). Under Ptolemaic rule, the primary language of the region was Greek (635). Later on, Cyprus, which included the region of Pyla-Koutsopetria, was annexed by Cato the Younger of Rome in 58 BCE (632). Cyprus was then "briefly ceded to Cleopatra VII of Egypt by Julius Caesar" (Bowman et al.). It became a Roman province again after the Battle of Actium where Octavian (later Augustus), Caesar's heir, defeated Antony and Cleopatra in 31 BCE (Bowman et al.). Under Roman rule, Greek remained the main language (Gordon, "Cyprus" 647).
+		</p>
+		<p>
+			According to the historical narrative, Cypriots are often portrayed as "passively" living under Roman rule&mdash;however, evidence shows that the Cypriots took advantage of the fact that the Romans ruled "lightly" by governing themselves (Gordon, "Cyprus" 636). The proconsul, the Roman governor of Cyprus, was chosen annually by lot and based in the capital of Nea Paphos (636). He acted as an "imperial cult representative" on Rome's side, while the koinon, the league of Cypriot cities, was in charge of the imperial cult on the Cypriot side (636). Very few Cypriots attained Roman citizenship, and due to this, the wealthy seem to have "focused their ambitions on civic politics and participation in the imperial cult" instead (636-37).
 		</p>
 	{/snippet}
 
@@ -70,28 +54,20 @@
 	{/snippet}
 
 	{#snippet sites()}
-		<!-- <p>
-			[III. Major sites and culture: the key sites, plus language, religion, political system, main
-			economic base and technological achievements.]
-		</p> -->
 		<p>
-			Some of the key sites in Cyprus include Salamis, Nea Paphos, and Kourion (Gordon, "Cyprus" 641). Theaters were rebuilt from the Hellenistic period under Roman rule, "colonnaded streets" were built, agoras and gymnasia got new porticos, and new baths were built (641). Under Ptolemaic rule, the primary language of the region was Greek (Gordon, "Cyprus" 635), and after
-			Rome took control of Cyprus in 58 BCE, Greek stayed the official language (Gordon, "Making Frontiers" 110). According to the historical narrative, Cypriots are often portrayed as "passively" living under Roman rule&mdash;however, evidence shows that the Cypriots took advantage of the fact that the Romans ruled "lightly" by governing themselves (Gordon, "Cyprus" 636).
+			Some of the key sites in Cyprus include Salamis, Nea Paphos, and Kourion (Gordon, "Cyprus" 641). Theaters were rebuilt from the Hellenistic period under Roman rule, "colonnaded streets" were built, agoras and gymnasia got new porticos, and new baths were built (641).
 		</p>
 		<p>
-			The proconsul, the Roman governor of Cyprus, was chosen annually by lot and based in the capital of Nea Paphos (Gordon, "Cyprus" 636). He acted as an "imperial cult representative" on Rome's side, while the koinon, the league of Cypriot cities, was in charge of the imperial cult on the Cypriot side (636). Very few Cypriots attained Roman citizenship, and due to this, the wealthy seem to have "focused their ambitions on civic politics and participation in the imperial cult" instead (636-37).
+			Cyprus was most famous for Aphrodite the "Cyprus-born." Zeus and Apollo were among the several other gods that were worshipped (Gordon, "Cyprus" 644). Besides the Greek gods, other religions such as Judaism and early Christianity were also present (645).
 		</p>
 		<p>
-			Cyprus was most famous for Aphrodite the "Cyprus-born". Zeus and Apollo were among the several other gods that were worshipped (Gordon, "Cyprus" 644). Besides the Greek gods, other religions such as Judaism and early Christianity were also present (645). In the early 1990s, an excavation at Pyla-Koutsopetria revealed the "presence of an early Christian basilica" (Caraher et al., "Surveying" 82).
-		</p>
-		<p>
-			The Cypriot elite got their money from shipping goods such as wine, olive oil, grain, and ceramics overseas from the ports of Nea Paphos and Salamis (Gordon, "Cyprus" 637). Pyla-Koutsopetria, by comparison, was a 40-hectare site which was smaller in size than the island's major cities such as Nea Paphos and Kourion, but was still "substantially larger than most rural sites reported by previous archaeological surveys" (Caraher et al., "Surveying" 85).
+			Pyla-Koutsopetria was a 40-hectare site which was smaller in size than the island's major cities such as Nea Paphos and Kourion, but was still "substantially larger than most rural sites reported by previous archaeological surveys" (Caraher et al., "Surveying" 85).
 		</p>
 	{/snippet}
 
 	{#snippet artifactTypes()}
 		<p>
-			The Pyla-Koutsopetria Archaeological Project (PKAP) revealed that 80% of the pottery they found in survey dates back to the Late Roman period (Caraher et al., "Surveying" 86). The chart below, based on the PKAP survey data on Open Context, shows a similar result (about 82%). The main types of pottery in Roman Cyprus were "fine wares, lamps, cooking or kitchen wares, coarse wares, pithoi, and amphorae" (Gordon, "Cyprus" 639). Tableware, or "fine wares", such as bowls, plates, and jugs, was also an important type of pottery at the time (639). The fine wares found at Koutsopetria, from most to least common, were the Cypriot Red Slip Ware, African Red Slip Ware, and Phocaean Red Slip Ware (Caraher et al., "Surveying" 87). Most of these pieces date to the 6th and 7th centuries CE. The PKAP researchers made a "surprising" observation that there was more African than Phocaean Red Slip Ware at Koutsopetria. Other Late Roman sites on the island showed the opposite (87).
+			The Pyla-Koutsopetria Archaeological Project (PKAP) revealed that 80% of the pottery they found in survey dates back to the Late Roman period (Caraher et al., "Surveying" 86). The chart below, based on the PKAP survey data on Open Context (Moore et al.), shows a similar result (about 82%). The main types of pottery in Roman Cyprus were "fine wares, lamps, cooking or kitchen wares, coarse wares, pithoi, and amphorae" (Gordon, "Cyprus" 639). Tableware, or "fine wares," such as bowls, plates, and jugs, was also an important type of pottery at the time (639). The fine wares found at Koutsopetria, from most to least common, were the Cypriot Red Slip Ware, African Red Slip Ware, and Phocaean Red Slip Ware (Caraher et al., "Surveying" 87). Most of these pieces date to the 6th and 7th centuries CE. The PKAP researchers made a "surprising" observation that there was more African than Phocaean Red Slip Ware at Koutsopetria. Other Late Roman sites on the island showed the opposite (87).
 		</p>
 
 		<TableauEmbed
@@ -106,10 +82,10 @@
 			In the early 1990s, the Koutsopetria Basilica, an early Christian basilica, was excavated by Maria Hadjicosti of the Cyprus Department of Antiquities. Paintings, decorated floors, and marble were found (Caraher et al., "Surveying" 82). After that, the PKAP survey found a lot of Late Roman roof tiles next to the basilica (86).
 		</p>
 		<p>
-			Room 1 was an annex on the south side of the church (Caraher et al., <i>Pyla-Koutsopetria</i> 20). The most significant architectural feature in Room 1 was a "large double arch which bisected the room north to south". Made of limestone and rubble, the arch later collapsed, leaving several pieces scattered across the floor (17).
+			Room 1 was an annex on the south side of the church (Caraher et al., <i>Pyla-Koutsopetria</i> 20). The most significant architectural feature in Room 1 was a "large double arch which bisected the room north to south." Made of limestone and rubble, the arch later collapsed, leaving several pieces scattered across the floor (17).
 		</p>
 		<p>
-			The decorations found show that the basilica was "remarkably well-adorned" (Caraher et al., <i>Pyla-Koutsopetria</i> 20). Decoration of Room 1 went through two phases. The first phase included shaped plaster window frames with fish-scale and flower patterns. In the second phase, windows were plastered over and walls were painted with crosses, medallions, and plant designs in a "limited range of colors, predominantly red, green, black and yellow". These designs are very common in Early Christian tomb paintings. This suggested that the room was probably used as a burial annex (20).
+			The decorations found show that the basilica was "remarkably well-adorned" (Caraher et al., <i>Pyla-Koutsopetria</i> 20). Decoration of Room 1 went through two phases. The first phase included shaped plaster window frames with fish-scale and flower patterns. In the second phase, windows were plastered over and walls were painted with crosses, medallions, and plant designs in a "limited range of colors, predominantly red, green, black and yellow." These designs are very common in Early Christian tomb paintings. This suggested that the room was probably used as a burial annex (20).
 		</p>
 	{/snippet}
 
@@ -147,7 +123,7 @@
 	{#snippet sources()}
 		<p>
 			Bowman, John S., et al. "Cyprus." <i>Encyclopedia Britannica</i>, 1 Dec. 2026,
-			<a href="https://www.britannica.com/place/Cyprus/External-political-influences">https://www.britannica.com/place/Cyprus</a>.
+			<a href="https://www.britannica.com/place/Cyprus/External-political-influences">https://www.britannica.com/place/Cyprus/External-political-influences</a>.
 		</p>
 		<p>
 			Caraher, William, et al. <i>Pyla-Koutsopetria Archaeological Project (PKAP) Final Report: 2008 Field and Study Season</i>. 23 June 2008,
