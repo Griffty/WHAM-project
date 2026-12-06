@@ -226,10 +226,6 @@
 			</div>
 		</header>
 
-		<div class="atlas-edition" aria-hidden="true" data-map-overlay>
-			<span>MARE INTERNUM</span><span>◆</span><span>PONTUS EUXINUS</span>
-		</div>
-
 		<div class="map-controls" aria-label="Map controls" data-map-overlay>
 			<button
 				type="button"
@@ -535,19 +531,6 @@
 		flex: 1;
 		height: 1px;
 		background: rgb(217 180 119 / 0.4);
-	}
-	.atlas-edition {
-		position: absolute;
-		top: 1.8rem;
-		right: 2rem;
-		display: flex;
-		gap: 0.8rem;
-		font-family: var(--font-display);
-		font-size: 0.75rem;
-		letter-spacing: 0.12em;
-		color: #e8dfba;
-		opacity: 0.8;
-		pointer-events: none;
 	}
 
 	.map-pins {
@@ -980,9 +963,6 @@
 				transparent 80%,
 				rgb(27 29 22 / 0.65)
 			);
-		}
-		.atlas-edition {
-			display: none;
 		}
 		.map-controls {
 			top: 2rem;
