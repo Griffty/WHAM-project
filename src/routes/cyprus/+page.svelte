@@ -23,9 +23,14 @@
 	import { potteryChartUrl } from '$lib/site';
 </script>
 
-<RegionPage region="Pyla-Koutsopetria" author="Daniel" summary="Once a Late Roman town on Larnaca Bay in southeastern Cyprus where an inland road met the coast.">
+<RegionPage
+	region="Pyla-Koutsopetria"
+	author="Daniel"
+	summary="Once a Late Roman town on Larnaca Bay in southeastern Cyprus where an inland road met the coast."
+	buildingName="Koutsopetria Basilica"
+	artifactName="Late Roman 1 Amphora"
+>
 	{#snippet history()}
-		<!-- <p>[I. History under Rome: how and when the region came under Roman rule, and what changed.]</p> -->
 		<p>
 			Around 300 BCE, Cyprus was controlled by the Ptolemies (Egypt), who "introduced the political and cultural institutions of the Hellenistic
 			world to the island" (Department of Greek and Roman Art). A Ptolemaic official "ruled from the new capital of Nea Paphos" (Gordon, "Cyprus" 635).
@@ -36,7 +41,6 @@
 	{/snippet}
 
 	{#snippet geography()}
-		<!-- <p>[II. Geography and resources: landscape, climate, and the resources that mattered to Rome.]</p> -->
 		<p>
 			Cyprus is the third-largest island in the Mediterranean with 9,251 sq. km (Gordon, "Cyprus" 634). 
 			The Troodos Massif, which is nearly 2,000 meters high, was an important mountain range that held copper and timber, two key 
@@ -46,7 +50,7 @@
 
 		<p>
 			Pyla-Koutsopetria is located along the southeast coast of Cyprus, in the Pyla area (highlighted in green on the map) of the Larnaca District.
-			The area includes "active deposits and landforms" of beach sand and dunes, while older ones include marine terraces and uplands over older bedrock (Caraher et al. 85).
+			The area includes "active deposits and landforms" of beach sand and dunes, while older ones include marine terraces and uplands over older bedrock (Caraher et al., "Surveying" 85).
 			Trade was important for the region, where a "major road running inland"
 			carried farm goods such as olive oil from the island's interior to the coast (88).
 			The goods were then exported off the island by ship from what is likely an ancient harbor based on "soil cores from a low-lying sandy area" (85).
@@ -78,15 +82,17 @@
 			The proconsul, the Roman governor of Cyprus, was chosen annually by lot and based in the capital of Nea Paphos (Gordon, "Cyprus" 636). He acted as an "imperial cult representative" on Rome's side, while the koinon, the league of Cypriot cities, was in charge of the imperial cult on the Cypriot side (636). Very few Cypriots attained Roman citizenship, and due to this, the wealthy seem to have "focused their ambitions on civic politics and participation in the imperial cult" instead (636-37).
 		</p>
 		<p>
-			Cyprus was most famous for Aphrodite the "Cyprus-born" (644). Zeus and Apollo were among the several other gods that were worshipped (644). Besides the Greek gods, other religions such as Judaism and early Christianity were also present (645). In the early 1990s, an excavation at Pyla-Koutsopetria revealed the "presence of an early Christian basilica" (Caraher et al. 82).
+			Cyprus was most famous for Aphrodite the "Cyprus-born". Zeus and Apollo were among the several other gods that were worshipped (Gordon, "Cyprus" 644). Besides the Greek gods, other religions such as Judaism and early Christianity were also present (645). In the early 1990s, an excavation at Pyla-Koutsopetria revealed the "presence of an early Christian basilica" (Caraher et al., "Surveying" 82).
 		</p>
 		<p>
-			The Cypriot elite got their money from shipping goods such as wine, olive oil, grain, and ceramics overseas from the ports of Nea Paphos and Salamis (Gordon, "Cyprus" 637). Pyla-Koutsopetria, by comparison, was a 40-hectare site which was smaller in size than the island's major cities such as Nea Paphos and Kourion, but was still "substantially larger than most rural sites reported by previous archaeological surveys" (Caraher et al. 85).
+			The Cypriot elite got their money from shipping goods such as wine, olive oil, grain, and ceramics overseas from the ports of Nea Paphos and Salamis (Gordon, "Cyprus" 637). Pyla-Koutsopetria, by comparison, was a 40-hectare site which was smaller in size than the island's major cities such as Nea Paphos and Kourion, but was still "substantially larger than most rural sites reported by previous archaeological surveys" (Caraher et al., "Surveying" 85).
 		</p>
 	{/snippet}
 
-	{#snippet artifacts()}
-		<p>[IV. Artifact types: ceramics, metals, statues, coins, animal bones and so on.]</p>
+	{#snippet artifactTypes()}
+		<p>
+			The Pyla-Koutsopetria Archaeological Project (PKAP) revealed that 80% of the pottery they found in survey dates back to the Late Roman period (Caraher et al., "Surveying" 86). The chart below, based on the PKAP survey data on Open Context, shows a similar result (about 82%). The main types of pottery in Roman Cyprus were "fine wares, lamps, cooking or kitchen wares, coarse wares, pithoi, and amphorae" (Gordon, "Cyprus" 639). Tableware, or "fine wares", such as bowls, plates, and jugs, was also an important type of pottery at the time (639). The fine wares found at Koutsopetria, from most to least common, were the Cypriot Red Slip Ware, African Red Slip Ware, and Phocaean Red Slip Ware (Caraher et al., "Surveying" 87). Most of these pieces date to the 6th and 7th centuries CE. The PKAP researchers made a "surprising" observation that there was more African than Phocaean Red Slip Ware at Koutsopetria. Other Late Roman sites on the island showed the opposite (87).
+		</p>
 
 		<TableauEmbed
 			url={potteryChartUrl}
@@ -96,38 +102,59 @@
 	{/snippet}
 
 	{#snippet building()}
-		<p>[V. Famous building: a detailed study of one building.]</p>
+		<p>
+			In the early 1990s, the Koutsopetria Basilica, an early Christian basilica, was excavated by Maria Hadjicosti of the Cyprus Department of Antiquities. Paintings, decorated floors, and marble were found (Caraher et al., "Surveying" 82). After that, the PKAP survey found a lot of Late Roman roof tiles next to the basilica (86).
+		</p>
+		<p>
+			Room 1 was an annex on the south side of the church (Caraher et al., <i>Pyla-Koutsopetria</i> 20). The most significant architectural feature in Room 1 was a "large double arch which bisected the room north to south". Made of limestone and rubble, the arch later collapsed, leaving several pieces scattered across the floor (17).
+		</p>
+		<p>
+			The decorations found show that the basilica was "remarkably well-adorned" (Caraher et al., <i>Pyla-Koutsopetria</i> 20). Decoration of Room 1 went through two phases. The first phase included shaped plaster window frames with fish-scale and flower patterns. In the second phase, windows were plastered over and walls were painted with crosses, medallions, and plant designs in a "limited range of colors, predominantly red, green, black and yellow". These designs are very common in Early Christian tomb paintings. This suggested that the room was probably used as a burial annex (20).
+		</p>
 	{/snippet}
 
 	{#snippet artifact()}
-		<p>[VI. Famous artifact: a detailed study of one artifact.]</p>
+		<p>
+			Amphorae are "vessels often used for seaborne transport of liquid commodities like olive oil and wine" (Gordon, "Cyprus" 640). The Late Roman 1 amphorae had "a shape and size associated with wine and olive-oil transport" (Caraher et al., "Surveying" 87). They were "locally-produced" and made up 9% of the Late Roman pottery (88). The PKAP data for this type, dating to 300-749 CE, shows that there were 315 pieces weighing about 22 kg in total, 293 of them handles, like the ones in the image below (Moore et al.). This artifact was important because it was likely used to transport agricultural produce, which ties in with how goods were shipped through that ancient harbor mentioned in the "Geography" section (Caraher et al., "Surveying" 88).
+		</p>
+
+		<Figure
+			src="https://artiraq.org/static/opencontext/pkap-cyprus/preview/artifacts-4/223_17A-C%5B2%5D.JPG"
+			width="600px"
+			rotate={90}
+			alt="Three Late Roman 1 amphora handle fragments beside a scale bar and color chart."
+			caption="Late Roman 1 amphora handles found during the PKAP survey near Pyla-Koutsopetria."
+			credit="Pyla-Koutsopetria Archaeological Project"
+			creditUrl="https://opencontext.org/media/01a65007-c676-4e19-d957-b42d5c1a6c39"
+			license="CC BY 4.0"
+			licenseUrl="https://creativecommons.org/licenses/by/4.0"
+			source="Open Context"
+		/>
 	{/snippet}
 
 	{#snippet ethics()}
 		<p>
-			"The Cyprus problem" refers to the challenge of uniting Cyprus as one nation, made up of the Greek Christian majority and
-			the Turkish Muslim minority. This problem dates back to the Ottoman conquest in 1571 and remains unresolved today (Gordon, "Making Frontiers" 102).
-			In 1974, Greece's military government backed a coup, which led to Turkey invading the northern third of the island,
-			allegedly to protect the rights of Turkish Cypriots (102). As a result, the island has been split into the Republic of Cyprus
-			in the south and the Turkish Republic of Northern Cyprus ("TRNC") in the north, which only Turkey recognizes (102-03).
-			Due to this split, neither side feels completely united or legitimate; therefore, they lean on tourism, which is not just about
-			visitors or the economy: it gives each side a way to tell its own story (102).
+			Since 1974, Cyprus has been split into the Republic of Cyprus in the south and the Turkish Republic of Northern Cyprus ("TRNC") in the north (Gordon, "Making Frontiers" 102-03). The Greek Cypriot south presents the Romans as "preservers" of Greek culture (102). Although the Kourion theater and the Paphos mosaics are Roman, the Cyprus Tourism Organisation advertises Greek plays at the theater and highlights the Greek myths in the mosaics (107). In contrast, the Turkish Cypriot north presents the Romans as "invaders." The Roman Gymnasium at Salamis appears throughout northern tourism materials (112).
 		</p>
-
-		<!-- <p>
-			, where a late 19th-century archaeologist Luigi Palma de Cesnola conducted
-			excavations in the region, which produced "impressive finds dating to almost every period from the Late Bronze Age to the Venetian times"
-			(Caraher et al. 82). 
-		</p> -->
+		<p>
+			The moral issue at stake is whether it is right or wrong to shape archaeological evidence to serve political goals. The main danger is that tourists mistake political messages for facts because they assume archaeologists wrote them. As a result, archaeologists face pushback for bias they did not create and lose their credibility, which Gordon calls their "social power" (104). To protect it, they must constantly monitor how their data is being used (105). Gordon suggested that "an official, reflexive review of how Roman archaeology is both marketed and politicized should be initiated on both sides of the Cypriot divide" (115).
+		</p>
+		<p>
+			Luigi Palma di Cesnola, a late 19th-century "archaeological adventurer," conducted excavations at Pyla-Koutsopetria (Caraher et al., "Surveying" 82). He "brought hundreds of unprovenanced artifacts from Ottoman Cyprus to the Metropolitan Museum in New York in the 1870s" (Gordon, "Cyprus" 632), which means he brought items that lack a known origin, history, or source. This is an issue because without that record, they cannot give us meaningful information about Pyla-Koutsopetria itself. In contrast, the data from PKAP shows where every piece was collected (Moore et al.).
+		</p>
 	{/snippet}
 
 	{#snippet sources()}
 		<p>
 			Bowman, John S., et al. "Cyprus." <i>Encyclopedia Britannica</i>, 1 Dec. 2026,
-			<a href="https://www.britannica.com/place/Cyprus">https://www.britannica.com/place/Cyprus</a>.
+			<a href="https://www.britannica.com/place/Cyprus/External-political-influences">https://www.britannica.com/place/Cyprus</a>.
 		</p>
 		<p>
-			Caraher, William, et al. "Surveying Late Antique Cyprus." <i>Near Eastern Archaeology</i>, vol. 71, no. 1/2, Mar. 2008, pp. 82-89. <i>EBSCOhost</i>, <a href="https://doi.org/10.1086/NEA20361351">https://doi.org/10.1086/NEA20361351</a>.
+			Caraher, William, et al. <i>Pyla-Koutsopetria Archaeological Project (PKAP) Final Report: 2008 Field and Study Season</i>. 23 June 2008,
+			<a href="https://static.artiraq.org/opencontext/pkap-2/full/reports/PKAPFinalReport2008.pdf">https://static.artiraq.org/opencontext/pkap-2/full/reports/PKAPFinalReport2008.pdf</a>.
+		</p>
+		<p>
+			---, et al. "Surveying Late Antique Cyprus." <i>Near Eastern Archaeology</i>, vol. 71, no. 1/2, Mar. 2008, pp. 82-89. <i>EBSCOhost</i>, <a href="https://doi.org/10.1086/NEA20361351">https://doi.org/10.1086/NEA20361351</a>.
 		</p>
 		<p>
 			Department of Greek and Roman Art. "Hellenistic and Roman Cyprus." <i>Heilbrunn Timeline of Art History</i>,
