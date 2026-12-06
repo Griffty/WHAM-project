@@ -5,6 +5,7 @@
 	import Figure from '$lib/components/Figure.svelte';
 	import RegionPage from '$lib/components/RegionPage.svelte';
 	import TableauEmbed from '$lib/components/TableauEmbed.svelte';
+	import VideoEmbed from '$lib/components/VideoEmbed.svelte';
 	import { potteryChartUrl } from '$lib/site';
 </script>
 
@@ -51,6 +52,13 @@
 			licenseUrl="https://creativecommons.org/licenses/by-sa/4.0"
 			source="Wikimedia Commons"
 		/>
+
+		<VideoEmbed
+			id="yGxqEyFMgTQ"
+			title="Survey on Cyprus: A Documentary of the Pyla-Koutsopetria Archaeological Project (PKAP)"
+			caption="Survey on Cyprus: a documentary about the PKAP survey at Pyla-Koutsopetria (27 min)."
+			credit="Uploaded by David Pettegrew, via YouTube"
+		/>
 	{/snippet}
 
 	{#snippet sites()}
@@ -75,6 +83,8 @@
 			title="Bar chart of pottery pieces found at Pyla-Koutsopetria, grouped by period"
 			height={440}
 		/>
+
+		
 	{/snippet}
 
 	{#snippet building()}
@@ -146,6 +156,10 @@
 		</p>
 		<p>
 			Moore, R. Scott, et al. "Pyla-Koutsopetria Archaeological Project I: Pedestrian Survey." <i>Open Context</i>, 26 Nov. 2021, <a href="https://doi.org/10.6078/M7B56GNS">https://doi.org/10.6078/M7B56GNS</a>.
+		</p>
+		<p>
+			"Survey on Cyprus: A Documentary of the Pyla-Koutsopetria Archaeological Project (PKAP)." <i>YouTube</i>, uploaded by David Pettegrew, 6 Feb. 2015,
+			<a href="https://www.youtube.com/watch?v=yGxqEyFMgTQ">https://www.youtube.com/watch?v=yGxqEyFMgTQ</a>.
 		</p>
 		<p>
 			Xaris333. "LarnacaDistrictPyla.png." <i>Wikimedia Commons</i>, 29 Dec. 2018,
