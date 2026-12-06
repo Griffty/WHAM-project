@@ -1,20 +1,5 @@
 <!--
 	Ephesus region page, written by Aidan.
-
-	Replace each [bracketed] placeholder with your own text. Use normal HTML inside each section:
-	<p> for paragraphs, <h3> for sub-headings, <ul>/<li> for lists, and MLA in-text citations like (Smith 42).
-
-	Images: put the file in static/images/turkey-a/ and add it like this (the credit is required):
-		<Figure
-			src="/images/turkey-a/my-photo.jpg"
-			alt="What the image shows"
-			caption="Short caption."
-			credit="Photo: Name, CC BY-SA 4.0, via Wikimedia Commons"
-			creditUrl="https://link-to-the-source-page"
-		/>
-
-	Once you've picked your famous building and artifact, add their names, e.g.
-	buildingName="Library of Celsus" — they appear in the section V and VI headings.
 -->
 <script lang="ts">
 	import RegionPage from '$lib/components/RegionPage.svelte';
@@ -114,19 +99,19 @@
 			throughout history. The Temple of Artemis served as a cultural anchor for Ephesus, influencing its religion,
 			economy, social life, and identity within the Roman Empire during their occupation.
 		</p>
-		<p2>	
-			Explore the geography and important sites of Ephesus in this interactive map below. Click on 
-				different icons to learn about different parts of the ancient city.
-			<iframe
-				width="838" height="700" data-original-width="838" data-original-height="700"
-				src="https://www.thinglink.com/view/scene/2184379995206452068" title="Image of Ephesus Geography" style="border: none;"
-				allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer"
-			>
-			</iframe>
-			<script 
-				async src="//cdn.thinglink.me/jse/responsive.js">
-			</script>
-		</p2>
+		<p>	
+			Explore the geography and important sites of Ephesus in this interactive map below. Click on different icons to learn about different parts of the ancient city.
+		</p>
+
+		<iframe
+			width="838" height="700" data-original-width="838" data-original-height="700"
+			src="https://www.thinglink.com/view/scene/2184379995206452068" title="Image of Ephesus Geography" style="border: none;"
+			allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer"
+		>
+		</iframe>
+		<script 
+			async src="//cdn.thinglink.me/jse/responsive.js">
+		</script>
 		 
 	{/snippet}
 

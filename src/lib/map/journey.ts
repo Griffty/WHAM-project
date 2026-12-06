@@ -32,13 +32,13 @@ export const regions: readonly JourneyRegion[] = [
 		cameraZoom: 2.5
 	},
 	{
-		id: 'turkey-a',
-		label: 'Turkey A',
+		id: 'ephesus',
+		label: 'Ephesus',
 		subtitle: 'Southwestern Anatolia',
 		labelSide: 'left',
 		description:
 			'Follow the southern coast of Anatolia, through the harbors and landscapes of Lycia and Caria.',
-		route: '/turkey-a',
+		route: '/ephesus',
 		position: [29.3, 36.3],
 		area: { center: [28.9, 37], radius: [2.1, 1.25] },
 		cameraZoom: 2.1
