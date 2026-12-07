@@ -135,11 +135,16 @@
 		/>
 	{/snippet}
 
-	<!-- {#snippet ethics()}
+	{#snippet ethics()}
 		<p>
-
+			A main ethical issue is respecting cultural diversity and how people have different backgrounds.
+			The Galatians originally were Celts who settled in Anatolia. Over time, the culture and mixture were Celtic,
+			Greek, Roman and Jewish. Paul started to share Christianity with the Galatian communities, but everyone had
+			different beliefs and traditions. This raised the ethical issue of how religious teachings should be spread
+			through people with all different backgrounds without having their beliefs ignored. This issue teaches
+			respecting all different cultures and religion and what the right way to about it is.
 		</p>
-	{/snippet} -->
+	{/snippet}
 
 	{#snippet sources()}
 		<p>
@@ -158,6 +163,9 @@
 		<p>
 			How Does Geography Impact the Interpretation of Galatians? - Biblical Hermeneutics Stack Exchange, 
 			<a href="https://hermeneutics.stackexchange.com/questions/2786/how-does-geography-impact-the-interpretation-of-galatians">https://hermeneutics.stackexchange.com/questions/2786/how-does-geography-impact-the-interpretation-of-galatians</a>.
+		</p>
+		<p>
+			Andrade, João. “The Galatians: Celts in Anatolia and Roman Archaeology.” Portal Heróis Da Bíblia, Portal Heróis da Bíblia, 17 May 2026,	<a href="https://heroisdabiblia.com.br/en-us/artigos/the-galatians-a-celtic-people-in-anatolia-and-their-relationship-with-paul">https://heroisdabiblia.com.br/en-us/artigos/the-galatians-a-celtic-people-in-anatolia-and-their-relationship-with-paul</a>.
 		</p>
 	{/snippet}
 </RegionPage>
