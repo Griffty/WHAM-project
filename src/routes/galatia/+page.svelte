@@ -6,15 +6,21 @@
 	import Figure from '$lib/components/Figure.svelte';
 </script>
 
-<RegionPage region="Galatia" author="Josh" summary="An ancient region that had a lot of religion and cultural shifts.">
+<RegionPage
+	region="Galatia"
+	author="Josh"
+	summary="An ancient region that had a lot of religion and cultural shifts."
+	buildingName="Pessinus"
+	artifactName="The Dying Gaul"
+>
 	{#snippet history()}
 		<p>
 			Galatia was an ancient region in North-Central Anatolia in modern-day Turkey. 
 			The history is very connected to the Celtic People migrating into Asia Minor 
 			during the third century BCE. The Celtic groups settled in Galatia around 
-			278-277 BCE. They were uninvited to Anatolia by King Bithynia, to assist him 
+			278-277 BCE. They were invited to Anatolia by King Nicomedes I of Bithynia, to assist him 
 			with his brother. The Celtics then established themselves in the region near 
-			modern Ankara. There were three different Celtic tribes being Testosages, 
+			modern Ankara. There were three different Celtic tribes being Tectosages, 
 			Tolistobogii, and Trocmi. The Roman conquest was a big turning point. 
 			Their defeat was in 189 BCE, the Galatians were a part of the state of Rome. 
 			Their independence soon was gone and they were under Roman authority. Deiotarus 
@@ -54,10 +60,10 @@
 	{#snippet sites()}
 		<p>
 			The important regional sites were Ancyra, Tavium, Pessinus, Pergamon, Perga,
-			Pisidian Antioch, Inconium, Lystra and Derbe. The Galatians who were the 
+			Pisidian Antioch, Iconium, Lystra and Derbe. The Galatians who were the 
 			Celtic people became Hellenized which means they adopted a Greek language. 
 			Religion was very important to Galatian culture. Cybele was a major goddess, 
-			Attis, Adgdistris who was associated with the goddess, Sabazios which was 
+			Attis, Agdistis who was associated with the goddess, Sabazios which was 
 			connected to horses and warfare, and Christianity which was very important. 
 			There were three different tribes, which was the political system. Each tribe 
 			was split into four cantons, which were run by tetrarchs. There was a senate 
@@ -70,12 +76,12 @@
 	{#snippet artifactTypes()}
 		<p>
 			Statues were a big artifact in Galatia like the Dying Gaul, 
-			which is a roman copy of a sculpture. Latin inscriptions from Perga, 
-			which identified Galtia and Pamphylias as a Roman province. There were 
+			which is a Roman copy of a sculpture. Latin inscriptions from Perga, 
+			which identified Galatia and Pamphylia as a Roman province. There were 
 			road monuments like the Stadiasmus Patarensis which shows stuff about 
 			provincial boundaries. There were religious objects like the black stone 
 			at Pessinus which is connected to the goddess Agdistis. There were sculptures 
-			that depicted Galatian warriors at Pergamon
+			that depicted Galatian warriors at Pergamon.
 		</p>
 
 	
