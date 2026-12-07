@@ -44,13 +44,13 @@ export const regions: readonly JourneyRegion[] = [
 		cameraZoom: 2.1
 	},
 	{
-		id: 'turkey-b',
-		label: 'Turkey B',
+		id: 'galatia',
+		label: 'Galatia',
 		subtitle: 'North-central Anatolia',
 		labelSide: 'left',
 		description:
 			'Turn north along the Aegean coast toward the straits that connect two ancient seas.',
-		route: '/turkey-b',
+		route: '/galatia',
 		position: [32.43, 39.93],
 		area: { center: [32.43, 39.93], radius: [2, 1.6] },
 		cameraZoom: 2.1
