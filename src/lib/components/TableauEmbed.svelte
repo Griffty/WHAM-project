@@ -4,10 +4,13 @@
 		<TableauEmbed
 			url="https://public.tableau.com/app/profile/<you>/viz/<Workbook>/<Sheet>"
 			title="Bar chart of pottery finds at Pyla-Koutsopetria by period"
+			credit="Data: Pyla-Koutsopetria Archaeological Project, via Open Context"
+			creditUrl="https://opencontext.org/projects/…"
 		/>
 
 	`url` can be the link from Tableau Public's address bar or its Share button
 	(…/app/profile/<you>/viz/<Workbook>/<Sheet>) or a …/views/<Workbook>/<Sheet> link.
+	`credit` is optional and shows as a line under the chart; `creditUrl` makes it a link.
 -->
 <script lang="ts">
 	interface Props {
@@ -17,9 +20,13 @@
 		title: string;
 		/** Height of the chart area in pixels. */
 		height?: number;
+		/** Where the data or chart came from, e.g. "Data: PKAP, via Open Context". */
+		credit?: string;
+		/** Link to the credited source; makes `credit` a link. */
+		creditUrl?: string;
 	}
 
-	let { url, title, height = 520 }: Props = $props();
+	let { url, title, height = 520, credit, creditUrl }: Props = $props();
 
 	// Turn any Tableau Public link into the embeddable /views/<Workbook>/<Sheet> form.
 	const view = $derived.by(() => {
@@ -35,6 +42,14 @@
 {#if embedUrl && view}
 	<figure class="tableau">
 		<iframe src={embedUrl} {title} style:height="{height}px" loading="lazy" allowfullscreen></iframe>
+		{#if credit}
+			<figcaption>
+				<span class="credit"
+					>{#if creditUrl}<a href={creditUrl} target="_blank" rel="noopener noreferrer">{credit}</a
+						>{:else}{credit}{/if}</span
+				>
+			</figcaption>
+		{/if}
 	</figure>
 {:else if !url}
 	<p class="embed-error">Chart coming soon.</p>
@@ -54,6 +69,22 @@
 		border-radius: var(--radius);
 		background: #fff;
 		box-shadow: var(--shadow-sm);
+	}
+
+	/* Matches the credit line under Figure images. */
+	figcaption {
+		margin-top: 0.6rem;
+		font-size: 0.95rem;
+		line-height: 1.4;
+	}
+
+	.credit {
+		font-size: 0.85rem;
+		color: var(--color-muted);
+	}
+
+	.credit a {
+		color: inherit;
 	}
 
 	.embed-error {

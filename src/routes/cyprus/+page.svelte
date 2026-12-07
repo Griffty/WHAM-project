@@ -82,6 +82,8 @@
 			url={potteryChartUrl}
 			title="Bar chart of pottery pieces found at Pyla-Koutsopetria, grouped by period"
 			height={440}
+			credit="Data: Pyla-Koutsopetria Archaeological Project, via Open Context"
+			creditUrl="https://doi.org/10.6078/M7B56GNS"
 		/>
 
 		
@@ -160,10 +162,6 @@
 		<p>
 			"Survey on Cyprus: A Documentary of the Pyla-Koutsopetria Archaeological Project (PKAP)." <i>YouTube</i>, uploaded by David Pettegrew, 6 Feb. 2015,
 			<a href="https://www.youtube.com/watch?v=yGxqEyFMgTQ">https://www.youtube.com/watch?v=yGxqEyFMgTQ</a>.
-		</p>
-		<p>
-			Xaris333. "LarnacaDistrictPyla.png." <i>Wikimedia Commons</i>, 29 Dec. 2018,
-			<a href="https://commons.wikimedia.org/wiki/File:LarnacaDistrictPyla.png">https://commons.wikimedia.org/wiki/File:LarnacaDistrictPyla.png</a>.
 		</p>
 	{/snippet}
 </RegionPage>
