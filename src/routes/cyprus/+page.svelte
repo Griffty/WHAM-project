@@ -163,5 +163,8 @@
 			"Survey on Cyprus: A Documentary of the Pyla-Koutsopetria Archaeological Project (PKAP)." <i>YouTube</i>, uploaded by David Pettegrew, 6 Feb. 2015,
 			<a href="https://www.youtube.com/watch?v=yGxqEyFMgTQ">https://www.youtube.com/watch?v=yGxqEyFMgTQ</a>.
 		</p>
+
+		<h3 style:margin-top="2rem">LLMs Used</h3>
+		<p>Claude Opus 5.5, Anthropic, used through Claude Code.</p>
 	{/snippet}
 </RegionPage>
