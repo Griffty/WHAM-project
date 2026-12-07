@@ -7,7 +7,8 @@
 	// Keep the navigation in the same order as the map and region footers.
 	const links: { route: RouteId; label: string }[] = [
 		{ route: '/', label: 'Home' },
-		...regions.map(({ route, label }) => ({ route, label }))
+		...regions.map(({ route, label }) => ({ route, label })),
+		{ route: '/resources', label: 'Resources' }
 	];
 
 	let open = $state(false);
