@@ -142,7 +142,7 @@
 			Greek, Roman and Jewish. Paul started to share Christianity with the Galatian communities, but everyone had
 			different beliefs and traditions. This raised the ethical issue of how religious teachings should be spread
 			through people with all different backgrounds without having their beliefs ignored. This issue teaches
-			respecting all different cultures and religion and what the right way to about it is.
+			respecting all different cultures and religion and what the right way to go about it is.
 		</p>
 	{/snippet}
 
