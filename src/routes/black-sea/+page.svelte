@@ -9,6 +9,8 @@
 		bosporus: 'https://www.encyclopediaofukraine.com/display.asp?linkpath=pagesBOBosporanKingdom',
 		chersonesos: 'https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CC%5CH%5CChersoneseTaurica',
 		unesco: 'https://whc.unesco.org/en/list/1411/',
+		conservation: 'https://whc.unesco.org/en/decisions/9129/',
+		ethics: 'https://saa.org/SAAMember/Career-and-Practice/Principles-of-Archaeological-Ethics.aspx',
 		war: 'https://www.academia.edu/2283529/M_G_Abramzon_M_Treister_N_I_Vinokurov_Two_Hoards_of_Coins_and_Jewellery_Items_from_the_Time_of_the_Roman_Bosporan_War_of_AD_45_49_from_the_Site_of_Artezian',
 		tyras: 'https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%2FT%2FY%2FTyras.htm',
 		garrison: 'https://cercetari-arheologice.ro/wp-content/uploads/2023/11/ca30_2_13_savalieva.pdf',
@@ -278,6 +280,48 @@
 
 	{/snippet}
 
+	{#snippet ethics()}
+		<h3>Looting and the loss of context</h3>
+		<p>
+			A coin or amphora carries more information when its location, archaeological layer, and
+			relationship to other finds are recorded. Removing objects without documentation breaks
+			those connections. The Society for American Archaeology treats the archaeological record
+			as a shared, nonrenewable resource and calls for stewardship, preservation, and opposition
+			to commercialization that encourages looting
+			<a href="#ref-ethics">(Society for American Archaeology)</a>.
+		</p>
+		<p>
+			For the Sauromates II stater discussed here, a catalogue entry identifies a coin type;
+			it does not establish an excavation location or a complete ownership history for every
+			specimen. Responsible presentation keeps those limits clear and distinguishes a pictured
+			object from evidence recovered through a documented excavation.
+		</p>
+
+		<h3>Protecting heritage during war and occupation</h3>
+		<p>
+			Chersonesos shows why protection must extend beyond individual monuments. In its 2026
+			decision, UNESCO’s World Heritage Committee reported that new construction and associated
+			extensive excavations threatened the site’s authenticity and integrity. It also noted
+			that Ukraine could not access the property to ensure its protection under Russian
+			occupation of Crimea, and placed Chersonese and its chora on the List of World Heritage
+			in Danger. The Committee called for preventing further irreversible damage and combating
+			illicit trafficking of cultural property from Crimea
+			<a href="#ref-conservation">(World Heritage Committee)</a>.
+		</p>
+
+		<h3>Representing the region responsibly</h3>
+		<p>
+			The region’s past should not be reduced to a story of Greek settlers and Roman power.
+			This page should give space to the local communities discussed alongside them, distinguish
+			surviving remains from reconstructions, and make uncertainty visible. The imagined theatre
+			performance above, for example, is an interpretation rather than a photograph of ancient
+			life. These choices support the public education and responsibility emphasized by the
+			Society for American Archaeology, while avoiding the use of ancient connections as a
+			simple justification for modern territorial claims
+			<a href="#ref-ethics">(Society for American Archaeology)</a>.
+		</p>
+	{/snippet}
+
 	{#snippet sources()}
 		<p id="ref-war">
 			Abramzon, Mikhail G., et al. "Two Hoards of Coins and Jewellery Items from the Time of
@@ -347,10 +391,19 @@
 			of the Roman Garrison in Tyras." <i>Cercetări Arheologice</i>, vol. 30, no. 2, 2023,
 			pp. 639-50, <a href={references.garrison}>{references.garrison}</a>.
 		</p>
+		<p id="ref-ethics">
+			Society for American Archaeology. "SAA Principles of Archaeological Ethics."
+			7 Mar. 2024, <a href={references.ethics}>{references.ethics}</a>.
+		</p>
 		<p id="ref-tyras">
 			"Tyras." <i>Encyclopedia of Ukraine</i>, vol. 5, 1993. <i>Internet Encyclopedia of
 			Ukraine</i>, Canadian Institute of Ukrainian Studies,
 			<a href={references.tyras}>{references.tyras}</a>.
+		</p>
+		<p id="ref-conservation">
+			World Heritage Committee. "Decision 48 COM 7B.46: Ancient City of Tauric Chersonese
+			and Its Chora (Ukraine)." <i>UNESCO World Heritage Centre</i>, 2026,
+			<a href={references.conservation}>{references.conservation}</a>.
 		</p>
 	{/snippet}
 </RegionPage>
