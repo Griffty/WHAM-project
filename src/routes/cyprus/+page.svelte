@@ -21,8 +21,25 @@
 			Around 300 BCE, Cyprus was controlled by the Ptolemies (Egypt), who "introduced the political and cultural institutions of the Hellenistic world to the island" (Department of Greek and Roman Art). A Ptolemaic official "ruled from the new capital of Nea Paphos" (Gordon, "Cyprus" 635). Under Ptolemaic rule, the primary language of the region was Greek (635). Later on, Cyprus, which included the region of Pyla-Koutsopetria, was annexed by Cato the Younger of Rome in 58 BCE (632). Cyprus was then "briefly ceded to Cleopatra VII of Egypt by Julius Caesar" (Bowman et al.). It became a Roman province again after the Battle of Actium where Octavian (later Augustus), Caesar's heir, defeated Antony and Cleopatra in 31 BCE (Bowman et al.). Under Roman rule, Greek remained the main language (Gordon, "Cyprus" 647).
 		</p>
 		<p>
-			According to the historical narrative, Cypriots are often portrayed as "passively" living under Roman rule&mdash;however, evidence shows that the Cypriots took advantage of the fact that the Romans ruled "lightly" by governing themselves (Gordon, "Cyprus" 636). The proconsul, the Roman governor of Cyprus, was chosen annually by lot and based in the capital of Nea Paphos (636). He acted as an "imperial cult representative" on Rome's side, while the koinon, the league of Cypriot cities, was in charge of the imperial cult on the Cypriot side (636). Very few Cypriots attained Roman citizenship, and due to this, the wealthy seem to have "focused their ambitions on civic politics and participation in the imperial cult" instead (636-37).
+			According to the historical narrative, Cypriots are often portrayed as "passively" living under Roman rule&mdash;however, evidence shows that the Cypriots took advantage of the fact that the Romans ruled "lightly" by governing themselves (Gordon, "Cyprus" 636). The proconsul, the Roman governor of Cyprus, was chosen annually by lot and based in the capital of Nea Paphos (636). Sergius Paulus was one of these proconsuls, and he met the apostle Paul at Paphos (636; <i>New Revised Standard Version Updated Edition</i>, Acts 13.6-12). The proconsul acted as an "imperial cult representative" on Rome's side, while the koinon, the league of Cypriot cities, was in charge of the imperial cult on the Cypriot side (636). Very few Cypriots attained Roman citizenship, and due to this, the wealthy seem to have "focused their ambitions on civic politics and participation in the imperial cult" instead (636-37).
 		</p>
+
+		<figure class="thinglink">
+			<iframe
+				width="600" height="600" data-original-width="960" data-original-height="746" src="https://www.thinglink.com/view/scene/2186714499627614885" title="Interactive image with a voiceover about Sergius Paulus, on Raphael's painting The Conversion of the Proconsul" style="border: none;" allowfullscreen scrolling="no" allow="gyroscope; accelerometer; magnetometer"
+			>
+			</iframe>
+			<script async src="//cdn.thinglink.me/jse/responsive.js"></script>
+			<figcaption>
+				<span class="credit">
+					<a
+						href="https://commons.wikimedia.org/wiki/File:V%26A_-_Raphael,_The_Conversion_of_the_Proconsul_(1515).jpg"
+						target="_blank"
+						rel="noopener noreferrer">Painting: Raphael, <i>The Conversion of the Proconsul</i>, 1515, Victoria and Albert Museum</a
+					>, public domain, via Wikimedia Commons
+				</span>
+			</figcaption>
+		</figure>
 	{/snippet}
 
 	{#snippet geography()}
@@ -157,6 +174,10 @@
 			edited by Darian Marie Totten and Kathryn Lafrenz Samuels, Journal of Roman Archaeology, 2012, pp. 99-117.
 		</p>
 		<p>
+			<i>The Holy Bible: New Revised Standard Version Updated Edition</i>. <i>BibleGateway</i>,
+			<a href="https://www.biblegateway.com/passage/?search=Acts+13%3A6-12&amp;version=NRSVUE">https://www.biblegateway.com/passage/?search=Acts+13%3A6-12&amp;version=NRSVUE</a>.
+		</p>
+		<p>
 			Moore, R. Scott, et al. "Pyla-Koutsopetria Archaeological Project I: Pedestrian Survey." <i>Open Context</i>, 26 Nov. 2021, <a href="https://doi.org/10.6078/M7B56GNS">https://doi.org/10.6078/M7B56GNS</a>.
 		</p>
 		<p>
@@ -168,3 +189,23 @@
 		<p>Claude Opus 5.5, Anthropic, used through Claude Code.</p>
 	{/snippet}
 </RegionPage>
+
+<style>
+	.thinglink {
+		margin: 2rem 0;
+	}
+
+	.thinglink figcaption {
+		margin-top: 0.6rem;
+		line-height: 1.4;
+	}
+
+	.credit {
+		font-size: 0.85rem;
+		color: var(--color-muted);
+	}
+
+	.credit a {
+		color: inherit;
+	}
+</style>
